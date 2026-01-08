@@ -95,7 +95,7 @@ body {
 .content {
   margin-top: 70px;
   padding: 20px;
-  min-height: 200vh; /* keeps scroll reliable */
+  min-height: 200vh;
 }
 
 /* =========================
@@ -113,14 +113,10 @@ body {
   padding: 12px;
   border-radius: 8px;
   cursor: pointer;
-
-  /* ✅ FIXED SIZE SO CARDS DON’T SHRINK */
   height: 280px;
-
   display: flex;
   flex-direction: column;
   justify-content: space-between;
-
   transition: transform 0.2s ease, box-shadow 0.2s ease;
 }
 
@@ -157,16 +153,13 @@ body {
 /* =========================
    PRODUCT DETAILS PAGE
 ========================= */
-/* =========================
-   PRODUCT DETAILS PAGE
-========================= */
 
 /* IMAGE WRAPPER */
 .product-detail-wrapper {
   display: flex;
   justify-content: center;
   margin-top: 40px;
-  padding: 0 20px; /* responsive side padding */
+  padding: 0 20px;
 }
 
 .product-image-box {
@@ -198,7 +191,7 @@ body {
   padding: 30px 20px;
   background: white;
   text-align: center;
-  border-radius: 0; /* touch edges */
+  border-radius: 0;
 }
 
 .product-info h1 {
@@ -211,42 +204,6 @@ body {
 }
 
 /* BUY BUTTON */
-.buy-btn {
-  margin-top: 20px;
-  padding: 12px 24px;
-  font-size: 16px;
-  background: black;
-  color: white;
-  border: none;
-  border-radius: 6px;
-  cursor: pointer;
-}
-
-/* ADDRESS SECTION – FULL WIDTH */
-.address-section {
-  width: 100%;
-  margin-top: 30px;
-  padding: 30px 20px;
-  background: white;
-  border-radius: 0;
-}
-
-.address-box {
-  margin-top: 10px;
-  padding: 15px;
-  border: 1px dashed #aaa;
-  color: #555;
-}
-
-/* REVIEW SECTION – FULL WIDTH */
-.review-section {
-  width: 100%;
-  margin-top: 30px;
-  pa
-
-/* =========================
-   BUY BUTTON
-========================= */
 .buy-btn {
   margin-top: 20px;
   padding: 12px 24px;
@@ -318,3 +275,42 @@ body {
   cursor: pointer;
 }
 
+/* =========================
+   AUTH CONTAINER (OLD SIMPLE AUTH)
+========================= */
+.auth-container {
+  width: 350px;
+  margin: 120px auto;
+  background: white;
+  padding: 30px;
+  border-radius: 8px;
+  text-align: center;
+}
+
+.auth-container h2 {
+  margin-bottom: 20px;
+}
+
+.auth-container input {
+  width: 100%;
+  padding: 10px;
+  margin-bottom: 12px;
+}
+
+.auth-container button {
+  width: 100%;
+  padding: 10px;
+  background: black;
+  color: white;
+  border: none;
+  cursor: pointer;
+}
+
+.switch-auth {
+  margin-top: 15px;
+}
+
+.switch-auth a {
+  color: blue;
+  text-decoration: none;
+}

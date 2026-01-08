@@ -1,0 +1,144 @@
+/* =========================
+   AUTH PAGE ONLY
+========================= */
+
+.auth-page {
+  min-height: 100vh;
+  background: orange;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+/* CONTAINER */
+.auth-page .container {
+  position: relative;
+  width: 360px;
+  height: 520px;
+}
+
+/* EARS */
+.auth-page .ear {
+  position: absolute;
+  width: 80px;
+  height: 80px;
+  background: #6b3f1d;
+  border-radius: 50%;
+  top: 0;
+  z-index: 3;
+}
+.auth-page .ear--left { left: 40px; }
+.auth-page .ear--right { right: 40px; }
+
+/* FACE */
+.auth-page .face {
+  position: absolute;
+  width: 240px;
+  height: 240px;
+  background: #8b5a2b;
+  border-radius: 50%;
+  top: 40px;
+  left: 60px;
+  z-index: 4;
+  transform: rotate(var(--rotate-head, 0deg));
+  transition: transform 0.15s ease;
+}
+
+/* EYES */
+.auth-page .eyes {
+  display: flex;
+  justify-content: space-between;
+  padding: 70px 55px 0;
+}
+.auth-page .eye {
+  width: 22px;
+  height: 22px;
+  background: #111;
+  border-radius: 50%;
+  position: relative;
+}
+.auth-page .eye .glow {
+  position: absolute;
+  width: 6px;
+  height: 6px;
+  background: white;
+  border-radius: 50%;
+  top: 4px;
+  left: 4px;
+}
+
+/* NOSE */
+.auth-page .nose {
+  width: 28px;
+  height: 20px;
+  background: #000;
+  border-radius: 50%;
+  margin: 18px auto 0;
+}
+
+/* MOUTH */
+.auth-page .mouth {
+  width: 60px;
+  margin: 12px auto 0;
+}
+.auth-page .mouth-hole {
+  height: 30px;
+  background: #000;
+  border-radius: 0 0 30px 30px;
+}
+.auth-page .tongue {
+  width: 30px;
+  height: 18px;
+  background: #e57373;
+  border-radius: 0 0 15px 15px;
+  margin: auto;
+}
+.auth-page .breath {
+  animation: breathe 1.5s infinite ease-in-out;
+}
+
+@keyframes breathe {
+  0%,100% { transform: scaleY(1); }
+  50% { transform: scaleY(0.85); }
+}
+
+/* LOGIN / SIGNUP FORM */
+.auth-page .tengah {
+  position: absolute;
+  bottom: 60px;
+  width: 100%;
+  z-index: 10;
+}
+.auth-page .login {
+  background: white;
+  padding: 25px;
+  border-radius: 10px;
+}
+.auth-page label {
+  display: flex;
+  align-items: center;
+  border-bottom: 1px solid #ccc;
+  margin-bottom: 15px;
+}
+.auth-page input {
+  border: none;
+  outline: none;
+  flex: 1;
+}
+.auth-page .login-button {
+  width: 100%;
+  padding: 10px;
+  background: black;
+  color: white;
+  border: none;
+  border-radius: 6px;
+}
+
+/* FOOTER */
+.auth-page .footer {
+  position: absolute;
+  bottom: 10px;
+  width: 100%;
+  text-align: center;
+}
