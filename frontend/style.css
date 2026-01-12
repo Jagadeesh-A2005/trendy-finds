@@ -1,0 +1,329 @@
+.wishlist-icon {
+  font-size: 26px;
+  background: none;
+  border: none;
+  cursor: pointer;
+  transition: transform 0.2s ease, color 0.2s ease;
+}
+
+.wishlist-icon.active {
+  color: red;
+  transform: scale(1.3);
+}
+
+/* =========================
+   GLOBAL RESET
+========================= */
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: Arial, Helvetica, sans-serif;
+  background: orange;
+}
+
+/* =========================
+   HEADER
+========================= */
+.navbar {
+  position: fixed;
+  top: 0;
+  width: 100%;
+  height: 60px;
+  background: rgba(255,255,255,0.7);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 20px;
+  z-index: 1000;
+}
+
+.nav-left {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+}
+
+.nav-center {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+}
+
+.brand-name {
+  font-size: 22px;
+  white-space: nowrap;
+}
+
+.nav-right span {
+  margin-left: 15px;
+  cursor: pointer;
+}
+
+/* =========================
+   SIDEBAR
+========================= */
+.sidebar {
+  position: fixed;
+  top: 60px;
+  left: -220px;
+  width: 200px;
+  height: 100%;
+  background: rgba(255,255,255,0.8);
+  transition: left 0.3s ease;
+  z-index: 999;
+}
+
+/* SIDEBAR MENU */
+.sidebar ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.sidebar li {
+  padding: 0;
+}
+
+.sidebar a {
+  display: block;
+  padding: 14px 20px;
+  text-decoration: none;
+  color: #222;
+  font-size: 16px;
+  cursor: pointer;
+  transition: background 0.2s ease, padding-left 0.2s ease;
+}
+
+.sidebar a:hover {
+  background: rgba(255,255,255,0.8);
+  padding-left: 26px;
+}
+
+/* =========================
+   MAIN CONTENT
+========================= */
+.content {
+  margin-top: 70px;
+  padding: 20px;
+  min-height: 200vh;
+}
+
+/* =========================
+   PRODUCTS GRID
+========================= */
+#products {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 20px;
+}
+
+/* PRODUCT CARD */
+.product {
+  background: white;
+  padding: 12px;
+  border-radius: 8px;
+  cursor: pointer;
+  height: 280px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.product:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 6px 14px rgba(0,0,0,0.15);
+}
+
+.product img {
+  width: 100%;
+  height: 170px;
+  object-fit: cover;
+  border-radius: 4px;
+}
+
+.product h4 {
+  margin: 8px 0 4px;
+  font-size: 15px;
+}
+
+.product strong {
+  font-size: 14px;
+}
+
+/* =========================
+   LOADING TEXT
+========================= */
+#loading {
+  text-align: center;
+  margin: 30px 0;
+  font-weight: bold;
+}
+
+/* =========================
+   PRODUCT DETAILS PAGE
+========================= */
+
+/* IMAGE WRAPPER */
+.product-detail-wrapper {
+  display: flex;
+  justify-content: center;
+  margin-top: 40px;
+  padding: 0 20px;
+}
+
+.product-image-box {
+  position: relative;
+}
+
+/* BIG CENTER IMAGE */
+.product-image-box img {
+  width: 460px;
+  max-width: 100%;
+  border-radius: 10px;
+}
+
+/* ICONS NEXT TO IMAGE */
+.product-action-icons {
+  position: absolute;
+  top: 10px;
+  right: -60px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  font-size: 26px;
+}
+
+/* PRODUCT INFO – FULL WIDTH */
+.product-info {
+  width: 100%;
+  margin-top: 40px;
+  padding: 30px 20px;
+  background: white;
+  text-align: center;
+  border-radius: 0;
+}
+
+.product-info h1 {
+  margin-bottom: 10px;
+}
+
+.product-info h2 {
+  margin-bottom: 10px;
+  color: #333;
+}
+
+/* BUY BUTTON */
+.buy-btn {
+  margin-top: 20px;
+  padding: 12px 24px;
+  font-size: 16px;
+  background: black;
+  color: white;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.buy-btn:hover {
+  opacity: 0.9;
+}
+
+/* =========================
+   ADDRESS SECTION
+========================= */
+.address-section {
+  max-width: 600px;
+  margin: 40px auto;
+  background: white;
+  padding: 20px;
+  border-radius: 8px;
+}
+
+.address-box {
+  margin-top: 10px;
+  padding: 15px;
+  border: 1px dashed #aaa;
+  color: #555;
+}
+
+/* =========================
+   REVIEW SECTION
+========================= */
+.review-section {
+  max-width: 600px;
+  margin: 40px auto 60px;
+  background: white;
+  padding: 20px;
+  border-radius: 8px;
+}
+
+.star-rating {
+  font-size: 22px;
+  margin-bottom: 15px;
+  cursor: pointer;
+}
+
+.star-rating span {
+  margin-right: 4px;
+}
+
+.review-section textarea {
+  width: 100%;
+  height: 100px;
+  padding: 10px;
+  margin-bottom: 15px;
+  resize: none;
+}
+
+.submit-review {
+  padding: 10px 20px;
+  background: black;
+  color: white;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+}
+
+/* =========================
+   AUTH CONTAINER (OLD SIMPLE AUTH)
+========================= */
+.auth-container {
+  width: 350px;
+  margin: 120px auto;
+  background: white;
+  padding: 30px;
+  border-radius: 8px;
+  text-align: center;
+}
+
+.auth-container h2 {
+  margin-bottom: 20px;
+}
+
+.auth-container input {
+  width: 100%;
+  padding: 10px;
+  margin-bottom: 12px;
+}
+
+.auth-container button {
+  width: 100%;
+  padding: 10px;
+  background: black;
+  color: white;
+  border: none;
+  cursor: pointer;
+}
+
+.switch-auth {
+  margin-top: 15px;
+}
+
+.switch-auth a {
+  color: blue;
+  text-decoration: none;
+}

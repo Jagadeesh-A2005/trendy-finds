@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Product Details | Trendy Finds</title>
+
+  <!-- MAIN SITE CSS -->
+  <link rel="stylesheet" href="style.css">
+
+  <style>
+    /* Small safety styles if not already present */
+    .product-action-icons button {
+      background: none;
+      border: none;
+      cursor: pointer;
+      font-size: 24px;
+    }
+
+    .wishlist-icon.active {
+      color: red;
+      transform: scale(1.3);
+      transition: transform 0.2s ease;
+    }
+  </style>
+</head>
+<body>
+
+<header class="navbar">
+  <div class="nav-center">
+    <span class="brand-name">—— 𝒯𝓇𝑒𝓃𝒹𝓎 𝐹𝒾𝓃𝒹𝓈 ——</span>
+  </div>
+</header>
+
+<main class="content">
+
+  <!-- PRODUCT IMAGE + ACTION ICONS -->
+  <div class="product-detail-wrapper">
+    <div class="product-image-box">
+      <img id="productImage" alt="Product Image">
+
+      <div class="product-action-icons">
+        <!-- WISHLIST BUTTON -->
+        <button id="wishlistBtn" class="wishlist-icon" title="Add to Wishlist">
+          ❤️
+        </button>
+
+        <!-- ADD TO CART BUTTON -->
+        <button id="addToCartBtn" class="cart-icon" title="Add to Cart">
+          🛒 <span class="cart-plus">+</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- PRODUCT INFO -->
+  <div class="product-info">
+    <h1 id="productName"></h1>
+    <h2 id="productPrice"></h2>
+    <p id="productCategory"></p>
+
+    <p class="description">
+      This product is crafted with premium materials, designed for comfort,
+      durability, and everyday use.
+    </p>
+
+    <button class="buy-btn">Buy Now</button>
+
+    <!-- STATUS / ERROR MESSAGE -->
+    <p id="msg" style="margin-top:12px;font-weight:bold;"></p>
+  </div>
+
+</main>
+
+<!-- IMPORTANT: defer ensures DOM is ready -->
+<script src="product.js" defer></script>
+
+</body>
+</html>
