@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Admin Dashboard | Trendy Finds</title>
+  <link rel="stylesheet" href="/admin/dashboard.css">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+
+<div class="admin-container">
+
+  <!-- SIDEBAR -->
+  <aside class="admin-sidebar">
+    <h2>Admin</h2>
+    <ul>
+      <li>Dashboard</li>
+      <li id="ordersNav" class="sidebar-item">Orders</li>
+
+
+      <li id="productsNav" class="sidebar-item">Products</li>
+
+      <li>Users</li>
+      <li id="logoutBtn">Logout</li>
+    </ul>
+  </aside>
+
+  <!-- MAIN -->
+  <main class="admin-main">
+
+    <!-- STATS -->
+    <section class="stats">
+      <div class="card">
+        <h3>Total Revenue</h3>
+        <p id="revenue">₹0</p>
+      </div>
+      <div class="card">
+        <h3>Total Orders</h3>
+        <p id="orders">0</p>
+      </div>
+    </section>
+
+    <!-- GRAPHS -->
+    <section class="charts">
+      <div class="chart-box">
+        <h3>Revenue (Last 7 Days)</h3>
+        <canvas id="revenueChart"></canvas>
+      </div>
+
+      <div class="chart-box">
+        <h3>Top Viewed Products</h3>
+        <canvas id="viewsChart"></canvas>
+      </div>
+    </section>
+    
+
+
+  </main>
+</div>
+
+<script src="/admin/dashboard.js"></script>
+</body>
+</html>

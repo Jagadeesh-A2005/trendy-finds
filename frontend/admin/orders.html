@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Admin Orders | Trendy Finds</title>
+  <link rel="stylesheet" href="/admin/dashboard.css">
+</head>
+<body>
+
+<div class="admin-container">
+
+  <!-- SIDEBAR -->
+  <aside class="sidebar">
+    <h2>Admin</h2>
+    <ul>
+      <li><a href="/admin/dashboard.html">Dashboard</a></li>
+      <li><a href="#">Users</a></li>
+      <li><a href="#">Products</a></li>
+      <li class="active"><a href="/admin/orders.html">Orders</a></li>
+    </ul>
+  </aside>
+
+  <!-- MAIN CONTENT -->
+  <main class="admin-content">
+    <h1>Orders</h1>
+
+    <table class="admin-table" id="ordersTable">
+      <thead>
+        <tr>
+          <th>Order ID</th>
+          <th>User</th>
+          <th>Product</th>
+          <th>Total</th>
+          <th>Status</th>
+          <th>Ordered At</th>
+        </tr>
+      </thead>
+      <tbody></tbody>
+    </table>
+
+    <p id="loading">Loading orders...</p>
+  </main>
+
+</div>
+
+<script type="module" src="/admin/orders.js"></script>
+
+</body>
+</html>

@@ -1,33 +1,37 @@
-document.querySelector(".login-button").addEventListener("click", async () => {
-  const email = document.querySelector(".username").value;
-  const password = document.querySelector(".password").value;
+document.addEventListener("DOMContentLoaded", () => {
+  const loginBtn = document.querySelector(".login-button");
   const msg = document.getElementById("loginMsg");
 
-  if (!email || !password) {
-    msg.innerText = "Enter email and password";
-    return;
-  }
+  loginBtn.addEventListener("click", async () => {
+    const email = document.querySelector(".username").value.trim();
+    const password = document.querySelector(".password").value;
 
-  try {
-    const res = await fetch("/login", {
-      method: "POST",
-      credentials: "include",
-      headers: {
-        "Content-Type": "application/json"
-      },
-      body: JSON.stringify({ email, password })
-    });
-
-    const data = await res.json();
-
-    if (data.success) {
-      // ✅ REDIRECT TO HOME PAGE
-      window.location.href = "home.html";
-    } else {
-      msg.innerText = "Invalid email or password";
+    if (!email || !password) {
+      msg.textContent = "Email and password required";
+      return;
     }
-  } catch (err) {
-    console.error(err);
-    msg.innerText = "Server error";
-  }
+
+    try {
+      const res = await fetch("/login", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        credentials: "include",
+        body: JSON.stringify({ email, password })
+      });
+
+      const data = await res.json();
+
+      if (!data.success) {
+        msg.textContent = "Invalid credentials";
+        return;
+      }
+
+      /* 🔑 ROLE-BASED REDIRECT (FROM BACKEND) */
+      window.location.href = data.redirect;
+
+    } catch (err) {
+      console.error("LOGIN ERROR:", err);
+      msg.textContent = "Server error";
+    }
+  });
 });

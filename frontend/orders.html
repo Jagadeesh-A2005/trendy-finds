@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>My Orders | Trendy Finds</title>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+
+<header class="navbar">
+  <div class="nav-left">
+    <span style="cursor:pointer" onclick="location.href='/home.html'">⬅ Home</span>
+  </div>
+  <div class="nav-center">
+    <span class="brand-name">My Orders</span>
+  </div>
+</header>
+
+<main class="content">
+  <div id="orders"></div>
+  <p id="loading">Loading orders...</p>
+</main>
+
+<script type="module">
+  const ordersDiv = document.getElementById("orders");
+  const loading = document.getElementById("loading");
+
+  async function loadOrders() {
+    try {
+      const res = await fetch("http://localhost:4000/orders/orders", {
+        credentials: "include"
+      });
+
+      if (!res.ok) {
+        location.href = "/login.html";
+        return;
+      }
+
+      const orders = await res.json();
+      loading.style.display = "none";
+
+      if (!orders.length) {
+        ordersDiv.innerHTML = "<p>No orders found</p>";
+        return;
+      }
+
+      orders.forEach(o => {
+        const card = document.createElement("div");
+        card.className = "order-card";
+
+        card.innerHTML = `
+          <h3>Order #${o.id}</h3>
+          <p>Total: ₹${o.total_amount}</p>
+          <p>Status: ${o.status}</p>
+          <p>Ordered at: ${new Date(o.created_at).toLocaleString()}</p>
+        `;
+
+        ordersDiv.appendChild(card);
+      });
+    } catch (err) {
+      console.error(err);
+      loading.textContent = "Failed to load orders";
+    }
+  }
+
+  loadOrders();
+</script>
+
+</body>
+</html>

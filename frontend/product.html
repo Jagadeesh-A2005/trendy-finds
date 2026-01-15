@@ -2,77 +2,203 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <title>Product Details | Trendy Finds</title>
-
-  <!-- MAIN SITE CSS -->
-  <link rel="stylesheet" href="style.css">
-
-  <style>
-    /* Small safety styles if not already present */
-    .product-action-icons button {
-      background: none;
-      border: none;
-      cursor: pointer;
-      font-size: 24px;
-    }
-
-    .wishlist-icon.active {
-      color: red;
-      transform: scale(1.3);
-      transition: transform 0.2s ease;
-    }
-  </style>
+  <title>Product | Trendy Finds</title>
+  <link rel="stylesheet" href="/css/style.css">
 </head>
 <body>
 
 <header class="navbar">
-  <div class="nav-center">
-    <span class="brand-name">—— 𝒯𝓇𝑒𝓃𝒹𝓎 𝐹𝒾𝓃𝒹𝓈 ——</span>
+  <div class="nav-left">
+    <span style="cursor:pointer" onclick="history.back()">⬅ Back</span>
   </div>
 </header>
 
-<main class="content">
+<!-- ================= PRODUCT IMAGE + ICONS ================= -->
+<main class="product-detail-wrapper">
 
-  <!-- PRODUCT IMAGE + ACTION ICONS -->
-  <div class="product-detail-wrapper">
-    <div class="product-image-box">
-      <img id="productImage" alt="Product Image">
+  <div class="product-image-box">
 
-      <div class="product-action-icons">
-        <!-- WISHLIST BUTTON -->
-        <button id="wishlistBtn" class="wishlist-icon" title="Add to Wishlist">
-          ❤️
-        </button>
+    <img id="productImage" src="" alt="Product">
 
-        <!-- ADD TO CART BUTTON -->
-        <button id="addToCartBtn" class="cart-icon" title="Add to Cart">
-          🛒 <span class="cart-plus">+</span>
-        </button>
-      </div>
+    <div class="product-action-icons">
+      <button id="wishlistBtn" class="wishlist-icon">❤️</button>
+      <button id="addToCartBtn" class="wishlist-icon">🛒➕</button>
     </div>
-  </div>
 
-  <!-- PRODUCT INFO -->
-  <div class="product-info">
-    <h1 id="productName"></h1>
-    <h2 id="productPrice"></h2>
-    <p id="productCategory"></p>
-
-    <p class="description">
-      This product is crafted with premium materials, designed for comfort,
-      durability, and everyday use.
-    </p>
-
-    <button class="buy-btn">Buy Now</button>
-
-    <!-- STATUS / ERROR MESSAGE -->
-    <p id="msg" style="margin-top:12px;font-weight:bold;"></p>
   </div>
 
 </main>
 
-<!-- IMPORTANT: defer ensures DOM is ready -->
-<script src="product.js" defer></script>
+<!-- ================= PRODUCT INFO ================= -->
+<section class="product-info">
+  <h1 id="productName"></h1>
+  <h2 id="productPrice"></h2>
+  <p id="productDesc"></p>
+
+  <button class="truck-button" id="buyBtn">
+  <span class="default">Buy Now</span>
+  <span class="success">
+    Order Placed
+    <svg viewBox="0 0 12 10">
+      <polyline points="1.5 6 4.5 9 10.5 1"></polyline>
+    </svg>
+  </span>
+  <div class="truck">
+    <div class="wheel"></div>
+    <div class="back"></div>
+    <div class="front"></div>
+    <div class="box"></div>
+  </div>
+</button>
+
+</section>
+
+<!-- ================= LOGIC ================= -->
+<script type="module">
+  import { addWishlist } from "/src/wishlist.js";
+  import { addToCart } from "/src/cart.js";
+
+  const params = new URLSearchParams(window.location.search);
+  const productId = params.get("id");
+
+  if (!productId) {
+    alert("Invalid product");
+    location.href = "/home.html";
+  }
+
+  /* -------- FETCH PRODUCT (✅ FIXED URL) -------- */
+  const res = await fetch(`http://localhost:4000/products/${productId}`, {
+    credentials: "include"
+  });
+
+  const product = await res.json();
+
+  if (!product || !product.id) {
+    alert("Product not found");
+    location.href = "/home.html";
+  }
+
+  /* -------- SET DATA -------- */
+  document.getElementById("productImage").src = `/images/${product.image}`;
+  document.getElementById("productName").textContent = product.name;
+  document.getElementById("productPrice").textContent = `₹${product.price}`;
+  document.getElementById("productDesc").textContent =
+    product.description || "";
+
+  /* -------- ADD TO CART -------- */
+  document.getElementById("addToCartBtn").onclick = async () => {
+    try {
+      await addToCart(product.id);
+      alert("Added to cart");
+    } catch {
+      location.href = "/login.html";
+    }
+  };
+
+  /* -------- WISHLIST -------- */
+  const wishlistBtn = document.getElementById("wishlistBtn");
+  wishlistBtn.onclick = async () => {
+    try {
+      await addWishlist(product.id);
+      wishlistBtn.classList.toggle("active");
+      alert("Added to wishlist");
+    } catch {
+      location.href = "/login.html";
+    }
+  };
+
+  /* -------- BUY NOW -------- */
+buyBtn.addEventListener("click", () => {
+  buyBtn.classList.add("animation");
+
+  setTimeout(() => {
+    buyBtn.classList.add("done");
+  }, 2500);
+});
+
+
+  /* ---------- START ANIMATION ---------- */
+  gsap.to(buyBtn, {
+    '--box-s': 1,
+    '--box-o': 1,
+    duration: .3,
+    delay: .5
+  });
+
+  gsap.to(box, { x: 0, duration: .4, delay: .7 });
+  gsap.to(buyBtn, { '--hx': -5, '--bx': 50, duration: .18, delay: .92 });
+  gsap.to(box, { y: 0, duration: .1, delay: 1.15 });
+
+  gsap.set(buyBtn, { '--truck-y': 0, '--truck-y-n': -26 });
+
+  /* ---------- CALL BACKEND DURING ANIMATION ---------- */
+  setTimeout(async () => {
+    try {
+      const res = await fetch("/orders/buy", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        credentials: "include",
+        body: JSON.stringify({ product_id: product.id })
+      });
+
+      const data = await res.json();
+      if (!data.success) throw new Error("Order failed");
+
+    } catch (err) {
+      alert("Order failed");
+      resetAnimation();
+      return;
+    }
+  }, 1200); // backend call during animation
+
+  /* ---------- COMPLETE ANIMATION ---------- */
+  gsap.to(buyBtn, {
+    '--truck-y': 1,
+    '--truck-y-n': -25,
+    duration: .2,
+    delay: 1.25,
+    onComplete() {
+      gsap.timeline({
+        onComplete() {
+          buyBtn.classList.add("done");
+
+          // redirect after animation
+          setTimeout(() => {
+            window.location.href = "/orders.html";
+          }, 800);
+        }
+      })
+      .to(truck, { x: 0, duration: .4 })
+      .to(truck, { x: 40, duration: 1 })
+      .to(truck, { x: 20, duration: .6 })
+      .to(truck, { x: 96, duration: .4 });
+
+      gsap.to(buyBtn, {
+        '--progress': 1,
+        duration: 2.4,
+        ease: "power2.in"
+      });
+    }
+  });
+});
+
+function resetAnimation() {
+  buyBtn.classList.remove("animation", "done");
+  gsap.set(truck, { x: 4 });
+  gsap.set(buyBtn, {
+    '--progress': 0,
+    '--hx': 0,
+    '--bx': 0,
+    '--box-s': .5,
+    '--box-o': 0,
+    '--truck-y': 0,
+    '--truck-y-n': -26
+  });
+  gsap.set(box, { x: -24, y: -6 });
+}
+
+</script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.2/dist/gsap.min.js"></script>
 
 </body>
 </html>

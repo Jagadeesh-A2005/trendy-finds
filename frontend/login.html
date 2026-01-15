@@ -9,16 +9,10 @@
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.1.2/css/all.min.css" />
 
   <!-- GLOBAL SITE CSS -->
-  <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="/css/style.css" />
 
   <!-- AUTH PAGE CSS -->
-  <link rel="stylesheet" href="auth.css" />
-
-  <!-- LIBS -->
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/lodash.js/4.17.5/lodash.min.js"></script>
-
-  <!-- FRONTEND LOGIN LOGIC -->
-  <script src="login.js" defer></script>
+  <link rel="stylesheet" href="/css/auth.css" />
 </head>
 
 <body class="auth-page">
@@ -48,8 +42,8 @@
       <label>
         <i class="fas fa-envelope"></i>
         <input
+          id="email"
           class="username"
-          name="email"
           type="email"
           placeholder="Email"
           autocomplete="email"
@@ -60,8 +54,8 @@
       <label>
         <i class="fas fa-lock"></i>
         <input
+          id="password"
           class="password"
-          name="password"
           type="password"
           placeholder="Password"
           autocomplete="current-password"
@@ -70,7 +64,9 @@
         <button type="button" class="password-button">show</button>
       </label>
 
-      <button type="button" class="login-button">Sign In</button>
+      <button type="button" class="login-button" id="loginBtn">
+        Sign In
+      </button>
 
       <p id="loginMsg" style="color:red; text-align:center;"></p>
 
@@ -80,11 +76,50 @@
   <div class="footer">
     <p>
       Don’t have an account?
-      <a href="signup.html">Sign Up</a>
+      <a href="/signup.html">Sign Up</a>
     </p>
   </div>
 
 </div>
+
+<!-- ✅ LOGIN LOGIC (NO auth.js, BACKEND DECIDES REDIRECT) -->
+<script>
+  const btn = document.getElementById("loginBtn");
+  const msg = document.getElementById("loginMsg");
+
+  btn.addEventListener("click", async () => {
+    const email = document.getElementById("email").value.trim();
+    const password = document.getElementById("password").value.trim();
+
+    if (!email || !password) {
+      msg.textContent = "All fields required";
+      return;
+    }
+
+    try {
+      const res = await fetch("/login", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        credentials: "include",
+        body: JSON.stringify({ email, password })
+      });
+
+      const data = await res.json();
+
+      if (!data.success) {
+        msg.textContent = "Invalid email or password";
+        return;
+      }
+
+      /* 🔑 ROLE-BASED REDIRECT FROM BACKEND */
+      window.location.href = data.redirect;
+
+    } catch (err) {
+      console.error("LOGIN ERROR:", err);
+      msg.textContent = "Server error";
+    }
+  });
+</script>
 
 </body>
 </html>
