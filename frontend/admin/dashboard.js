@@ -13,57 +13,126 @@ async function loadStats() {
       datasets: [{
         label: "Revenue",
         data: data.revenueByDay.map(r => r.amount),
-        borderColor: "black",
+        borderColor: "#ffffff",
         tension: 0.3
       }]
+    },
+    options: {
+      responsive: true,
+      plugins: {
+        legend: {
+          labels: {
+            color: "#ffffff"   // ✅ legend text white
+          }
+        }
+      },
+      scales: {
+        x: {
+          ticks: {
+            color: "#ffffff"   // ✅ x-axis labels white
+          },
+          grid: {
+            color: "rgba(255,255,255,0.1)"
+          }
+        },
+        y: {
+          ticks: {
+            color: "#ffffff"   // ✅ y-axis labels white
+          },
+          grid: {
+            color: "rgba(255,255,255,0.1)"
+          }
+        }
+      }
     }
   });
 }
 
 /* ================= TOP PRODUCTS ================= */
-async function loadTopProducts() {
-  const res = await fetch("/admin/top-products", { credentials: "include" });
-  const data = await res.json();
+let viewsChartInstance = null;
 
-  new Chart(document.getElementById("viewsChart"), {
-    type: "bar",
-    data: {
-      labels: data.map(p => p.name),
-      datasets: [{
-        label: "Views",
-        data: data.map(p => p.views),
-        backgroundColor: "#444"
-      }]
+async function loadTopProducts() {
+  try {
+    const res = await fetch("/admin/top-products", { credentials: "include" });
+    const data = await res.json();
+
+    if (!Array.isArray(data) || !data.length) {
+      console.warn("No top products data");
+      return;
     }
-  });
+
+    const labels = data.map(p => p.name || p.product_name);
+    const values = data.map(p => p.views ?? p.view_count ?? 0);
+
+    const ctx = document.getElementById("viewsChart").getContext("2d");
+
+    if (viewsChartInstance) {
+      viewsChartInstance.destroy();
+    }
+
+    viewsChartInstance = new Chart(ctx, {
+      type: "bar",
+      data: {
+        labels,
+        datasets: [{
+          label: "Views",
+          data: values,
+          backgroundColor: "#d4a574"
+        }]
+      },
+      options: {
+        responsive: true,
+        plugins: {
+          legend: {
+            labels: {
+              color: "#ffffff"   // ✅ legend text white
+            }
+          }
+        },
+        scales: {
+          x: {
+            ticks: {
+              color: "#ffffff"   // ✅ product names white
+            },
+            grid: {
+              color: "rgba(255,255,255,0.1)"
+            }
+          },
+          y: {
+            beginAtZero: true,
+            ticks: {
+              color: "#ffffff"   // ✅ values white
+            },
+            grid: {
+              color: "rgba(255,255,255,0.1)"
+            }
+          }
+        }
+      }
+    });
+
+  } catch (err) {
+    console.error("Top products load failed", err);
+  }
 }
 
 /* ================= SIDEBAR NAV ================= */
 document.addEventListener("DOMContentLoaded", () => {
-  const ordersNav = document.getElementById("ordersNav");
-  const productsNav = document.getElementById("productsNav");
-  const logoutBtn = document.getElementById("logoutBtn");
 
-  if (ordersNav) {
-    ordersNav.addEventListener("click", () => {
-      window.location.href = "/admin/orders.html";
-    });
-  }
+  document.getElementById("ordersNav").onclick = () => {
+    location.href = "/admin/orders.html";
+  };
 
-  if (productsNav) {
-    productsNav.addEventListener("click", () => {
-      window.location.href = "/admin/products.html";
-    });
-  }
+  document.getElementById("productsNav").onclick = () => {
+    location.href = "/admin/products.html";
+  };
 
-  if (logoutBtn) {
-    logoutBtn.addEventListener("click", async () => {
-      await fetch("/logout", { method: "POST", credentials: "include" });
-      location.href = "/login.html";
-    });
-  }
+  document.getElementById("logoutBtn").onclick = async () => {
+    await fetch("/logout", { method: "POST", credentials: "include" });
+    location.href = "/login.html";
+  };
+
 });
-
 
 /* ================= INIT ================= */
 loadStats();

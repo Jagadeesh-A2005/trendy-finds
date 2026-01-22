@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Select Address | Trendy Finds</title>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+
+<header class="navbar">
+  <div class="nav-left">
+    <span style="cursor:pointer" onclick="history.back()">⬅ Back</span>
+  </div>
+  <div class="nav-center">
+    <span class="brand-name">Select Delivery Address</span>
+  </div>
+</header>
+
+<main class="content">
+
+  <!-- SAVED ADDRESSES -->
+  <section id="savedSection">
+    <h3>Saved Addresses</h3>
+    <div id="addressList"></div>
+  </section>
+
+  <!-- CONFIRM BUTTON -->
+  <button id="confirmOrderBtn" class="buy-btn">
+    Confirm & Place Order
+  </button>
+
+  <!-- SUCCESS ANIMATION (HIDDEN INITIALLY) -->
+  <button class="truck-button" id="successAnim" style="display:none;">
+    <span class="default">Placing Order</span>
+    <span class="success">
+      Order Placed
+      <svg viewBox="0 0 12 10">
+        <polyline points="1.5 6 4.5 9 10.5 1"></polyline>
+      </svg>
+    </span>
+    <div class="truck">
+      <div class="wheel"></div>
+      <div class="back"></div>
+      <div class="front"></div>
+      <div class="box"></div>
+    </div>
+  </button>
+
+  <hr>
+
+  <!-- ADD NEW ADDRESS -->
+  <section>
+    <h3>Add New Address</h3>
+
+    <input id="recipient_name" placeholder="Recipient Name">
+    <input id="phone" placeholder="Phone Number">
+    <input id="flat_line" placeholder="Flat / Street">
+    <input id="landmark" placeholder="Landmark (optional)">
+    <input id="city" placeholder="City">
+    <input id="pincode" placeholder="Pincode">
+
+    <button id="saveAddressBtn">Save Address</button>
+  </section>
+
+</main>
+
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.2/dist/gsap.min.js"></script>
+
+<script type="module">
+const addressList = document.getElementById("addressList");
+const confirmBtn = document.getElementById("confirmOrderBtn");
+const animBtn = document.getElementById("successAnim");
+
+let selectedAddressId = null;
+
+/* ================= LOAD SAVED ADDRESSES ================= */
+async function loadAddresses() {
+  const res = await fetch("/address/list", { credentials: "include" });
+  const addresses = await res.json();
+
+  addressList.innerHTML = "";
+
+  if (!addresses.length) {
+    document.getElementById("savedSection").style.display = "none";
+    return;
+  }
+
+  addresses.forEach(addr => {
+    const div = document.createElement("div");
+    div.className = "address-card";
+
+    div.innerHTML = `
+      <label>
+        <input type="radio" name="address">
+        <strong>${addr.recipient_name}</strong><br>
+        ${addr.flat_line}, ${addr.landmark || ""}<br>
+        ${addr.city} - ${addr.pincode}<br>
+        Phone: ${addr.phone}
+      </label>
+    `;
+
+    div.onclick = () => {
+      document
+        .querySelectorAll("input[name=address]")
+        .forEach(r => r.checked = false);
+
+      div.querySelector("input").checked = true;
+      selectedAddressId = addr.id;
+      localStorage.setItem("selected_address_id", addr.id);
+    };
+
+    addressList.appendChild(div);
+  });
+}
+
+/* ================= SAVE NEW ADDRESS ================= */
+document.getElementById("saveAddressBtn").onclick = async () => {
+  const body = {
+    recipient_name: recipient_name.value.trim(),
+    phone: phone.value.trim(),
+    flat_line: flat_line.value.trim(),
+    landmark: landmark.value.trim(),
+    city: city.value.trim(),
+    pincode: pincode.value.trim()
+  };
+
+  if (!body.recipient_name || !body.phone || !body.flat_line || !body.city || !body.pincode) {
+    alert("Please fill all required fields");
+    return;
+  }
+
+  const res = await fetch("/address/save", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    credentials: "include",
+    body: JSON.stringify(body)
+  });
+
+  const data = await res.json();
+
+  if (!data.success) {
+    alert("Failed to save address");
+    return;
+  }
+
+  alert("Address saved");
+  await loadAddresses();
+};
+
+/* ================= CONFIRM & PLACE ORDER ================= */
+confirmBtn.onclick = async () => {
+  const productId = localStorage.getItem("pending_product_id");
+  const addressId = localStorage.getItem("selected_address_id");
+
+  if (!productId || !addressId) {
+    alert("Select an address");
+    return;
+  }
+
+  confirmBtn.disabled = true;
+
+  const res = await fetch("/orders/buy", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    credentials: "include",
+    body: JSON.stringify({
+      product_id: productId,
+      address_id: addressId
+    })
+  });
+
+  const data = await res.json();
+
+  if (!data.success) {
+    alert("Order failed");
+    confirmBtn.disabled = false;
+    return;
+  }
+
+  /* SUCCESS → SHOW ANIMATION */
+  confirmBtn.style.display = "none";
+  animBtn.style.display = "block";
+  startAnimation();
+};
+
+/* ================= SUCCESS ANIMATION ================= */
+function startAnimation() {
+  const box = animBtn.querySelector(".box");
+  const truck = animBtn.querySelector(".truck");
+
+  animBtn.classList.add("animation");
+
+  gsap.to(animBtn, { '--box-s': 1, '--box-o': 1, duration: .3 });
+  gsap.to(box, { x: 0, duration: .4, delay: .3 });
+
+  gsap.to(animBtn, {
+    '--truck-y': 1,
+    duration: .3,
+    delay: .6,
+    onComplete() {
+      gsap.timeline({
+        onComplete() {
+          animBtn.classList.add("done");
+          localStorage.removeItem("pending_product_id");
+          localStorage.removeItem("selected_address_id");
+
+          setTimeout(() => {
+            window.location.href = "/orders.html";
+          }, 800);
+        }
+      }).to(truck, { x: 96, duration: 1 });
+    }
+  });
+}
+
+/* INIT */
+loadAddresses();
+</script>
+
+</body>
+</html>

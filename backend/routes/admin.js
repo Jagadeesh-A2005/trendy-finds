@@ -61,18 +61,29 @@ router.get("/stats", adminOnly, (req, res) => {
        
 
 /* TOP VIEWED PRODUCTS */
-router.get("/admin/top-products", adminOnly, (req, res) => {
+/* TOP VIEWED PRODUCTS */
+/* TOP VIEWED PRODUCTS */
+router.get("/top-products", adminOnly, (req, res) => {
   shopDB.query(
     `
-    SELECT p.name, v.views
-    FROM product_views v
-    JOIN products p ON v.product_id = p.product_id
-    ORDER BY v.views DESC
+    SELECT name, views
+    FROM products
+    ORDER BY views DESC
     LIMIT 5
     `,
-    (err, rows) => res.json(rows || [])
+    (err, rows) => {
+      if (err) {
+        console.error("Top products SQL error:", err);
+        return res.status(500).json({ message: "Failed to load top products" });
+      }
+
+      res.json(rows);
+    }
   );
 });
+
+
+
 /* ADMIN: ALL PRODUCTS */
 router.get("/products", adminOnly, (req, res) => {
   shopDB.query(

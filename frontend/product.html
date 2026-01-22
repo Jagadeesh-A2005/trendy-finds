@@ -13,192 +13,140 @@
   </div>
 </header>
 
-<!-- ================= PRODUCT IMAGE + ICONS ================= -->
 <main class="product-detail-wrapper">
-
   <div class="product-image-box">
-
     <img id="productImage" src="" alt="Product">
 
     <div class="product-action-icons">
       <button id="wishlistBtn" class="wishlist-icon">❤️</button>
       <button id="addToCartBtn" class="wishlist-icon">🛒➕</button>
     </div>
-
   </div>
-
 </main>
 
-<!-- ================= PRODUCT INFO ================= -->
 <section class="product-info">
   <h1 id="productName"></h1>
   <h2 id="productPrice"></h2>
   <p id="productDesc"></p>
 
-  <button class="truck-button" id="buyBtn">
-  <span class="default">Buy Now</span>
-  <span class="success">
-    Order Placed
-    <svg viewBox="0 0 12 10">
-      <polyline points="1.5 6 4.5 9 10.5 1"></polyline>
-    </svg>
-  </span>
-  <div class="truck">
-    <div class="wheel"></div>
-    <div class="back"></div>
-    <div class="front"></div>
-    <div class="box"></div>
-  </div>
-</button>
-
+  <button id="buyBtn" class="buy-btn">Buy Now</button>
 </section>
 
 <!-- ================= LOGIC ================= -->
 <script type="module">
-  import { addWishlist } from "/src/wishlist.js";
-  import { addToCart } from "/src/cart.js";
+  console.log("PRODUCT PAGE SCRIPT STARTED");
 
+  /* ---------------- GET PRODUCT ID ---------------- */
   const params = new URLSearchParams(window.location.search);
   const productId = params.get("id");
 
+  console.log("Product ID:", productId);
+
   if (!productId) {
-    alert("Invalid product");
-    location.href = "/home.html";
+    alert("Invalid product ID");
+    throw new Error("NO PRODUCT ID");
   }
 
-  /* -------- FETCH PRODUCT (✅ FIXED URL) -------- */
-  const res = await fetch(`http://localhost:4000/products/${productId}`, {
+  /* ---------------- FETCH PRODUCT ---------------- */
+  const res = await fetch(`/products/${productId}`, {
     credentials: "include"
   });
 
-  const product = await res.json();
+  console.log("Fetch status:", res.status);
 
-  if (!product || !product.id) {
-    alert("Product not found");
-    location.href = "/home.html";
+  const product = await res.json();
+  console.log("Fetched product:", product);
+
+  if (!product || !product.product_id) {
+    alert("Product object invalid");
+    throw new Error("INVALID PRODUCT OBJECT");
   }
 
-  /* -------- SET DATA -------- */
+  /* ---------------- RENDER PRODUCT ---------------- */
   document.getElementById("productImage").src = `/images/${product.image}`;
   document.getElementById("productName").textContent = product.name;
   document.getElementById("productPrice").textContent = `₹${product.price}`;
   document.getElementById("productDesc").textContent =
     product.description || "";
 
-  /* -------- ADD TO CART -------- */
-  document.getElementById("addToCartBtn").onclick = async () => {
+  console.log("PRODUCT RENDER COMPLETE");
+
+  /* ---------------- ADD TO CART ---------------- */
+  document.getElementById("addToCartBtn").addEventListener("click", async () => {
     try {
-      await addToCart(product.id);
+      const res = await fetch("/cart/add", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        credentials: "include",
+        body: JSON.stringify({ product_id: product.product_id })
+      });
+
+      const data = await res.json();
+
+      if (!data.success) {
+        alert("Login required");
+        return;
+      }
+
       alert("Added to cart");
-    } catch {
-      location.href = "/login.html";
+    } catch (err) {
+      console.error("CART ERROR:", err);
     }
-  };
-
-  /* -------- WISHLIST -------- */
-  const wishlistBtn = document.getElementById("wishlistBtn");
-  wishlistBtn.onclick = async () => {
-    try {
-      await addWishlist(product.id);
-      wishlistBtn.classList.toggle("active");
-      alert("Added to wishlist");
-    } catch {
-      location.href = "/login.html";
-    }
-  };
-
-  /* -------- BUY NOW -------- */
-buyBtn.addEventListener("click", () => {
-  buyBtn.classList.add("animation");
-
-  setTimeout(() => {
-    buyBtn.classList.add("done");
-  }, 2500);
-});
-
-
-  /* ---------- START ANIMATION ---------- */
-  gsap.to(buyBtn, {
-    '--box-s': 1,
-    '--box-o': 1,
-    duration: .3,
-    delay: .5
   });
 
-  gsap.to(box, { x: 0, duration: .4, delay: .7 });
-  gsap.to(buyBtn, { '--hx': -5, '--bx': 50, duration: .18, delay: .92 });
-  gsap.to(box, { y: 0, duration: .1, delay: 1.15 });
+  /* ---------------- ADD TO WISHLIST ---------------- */
+  document.getElementById("wishlistBtn").addEventListener("click", async () => {
+    try {
+      const res = await fetch("/wishlist/add", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        credentials: "include",
+        body: JSON.stringify({ product_id: product.product_id })
+      });
 
-  gsap.set(buyBtn, { '--truck-y': 0, '--truck-y-n': -26 });
+      const data = await res.json();
 
-  /* ---------- CALL BACKEND DURING ANIMATION ---------- */
-  setTimeout(async () => {
+      if (!data.success) {
+        alert("Login required");
+        return;
+      }
+
+      document.getElementById("wishlistBtn").classList.toggle("active");
+      alert("Added to wishlist");
+    } catch (err) {
+      console.error("WISHLIST ERROR:", err);
+    }
+  });
+
+  /* ---------------- BUY NOW ---------------- */
+  document.getElementById("buyBtn").addEventListener("click", async () => {
     try {
       const res = await fetch("/orders/buy", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         credentials: "include",
-        body: JSON.stringify({ product_id: product.id })
+        body: JSON.stringify({ product_id: product.product_id })
       });
 
       const data = await res.json();
-      if (!data.success) throw new Error("Order failed");
 
+      if (data.needAddress) {
+        localStorage.setItem("pending_product_id", product.product_id);
+        window.location.href = "/address.html";
+        return;
+      }
+
+      if (!data.success) {
+        alert("Order failed");
+        return;
+      }
+
+      window.location.href = "/orders.html";
     } catch (err) {
-      alert("Order failed");
-      resetAnimation();
-      return;
-    }
-  }, 1200); // backend call during animation
-
-  /* ---------- COMPLETE ANIMATION ---------- */
-  gsap.to(buyBtn, {
-    '--truck-y': 1,
-    '--truck-y-n': -25,
-    duration: .2,
-    delay: 1.25,
-    onComplete() {
-      gsap.timeline({
-        onComplete() {
-          buyBtn.classList.add("done");
-
-          // redirect after animation
-          setTimeout(() => {
-            window.location.href = "/orders.html";
-          }, 800);
-        }
-      })
-      .to(truck, { x: 0, duration: .4 })
-      .to(truck, { x: 40, duration: 1 })
-      .to(truck, { x: 20, duration: .6 })
-      .to(truck, { x: 96, duration: .4 });
-
-      gsap.to(buyBtn, {
-        '--progress': 1,
-        duration: 2.4,
-        ease: "power2.in"
-      });
+      console.error("BUY ERROR:", err);
     }
   });
-});
-
-function resetAnimation() {
-  buyBtn.classList.remove("animation", "done");
-  gsap.set(truck, { x: 4 });
-  gsap.set(buyBtn, {
-    '--progress': 0,
-    '--hx': 0,
-    '--bx': 0,
-    '--box-s': .5,
-    '--box-o': 0,
-    '--truck-y': 0,
-    '--truck-y-n': -26
-  });
-  gsap.set(box, { x: -24, y: -6 });
-}
-
 </script>
-<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.2/dist/gsap.min.js"></script>
 
 </body>
 </html>

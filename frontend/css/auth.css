@@ -57,6 +57,7 @@
   background: #111;
   border-radius: 50%;
   position: relative;
+  transition: transform 0.2s ease;
 }
 .auth-page .eye .glow {
   position: absolute;
@@ -66,6 +67,21 @@
   border-radius: 50%;
   top: 4px;
   left: 4px;
+}
+
+/* 👁 CLOSED EYES */
+.eyes.closed .eye {
+  transform: scaleY(0.1);
+}
+
+/* 👁 BLINK LEFT */
+.eye--left.blink {
+  animation: blink 0.35s ease;
+}
+
+@keyframes blink {
+  0%,100% { transform: scaleY(1); }
+  50% { transform: scaleY(0.1); }
 }
 
 /* NOSE */
@@ -103,7 +119,7 @@
   50% { transform: scaleY(0.85); }
 }
 
-/* LOGIN / SIGNUP FORM */
+/* FORM */
 .auth-page .tengah {
   position: absolute;
   bottom: 60px;

@@ -30,9 +30,9 @@ router.post("/login", (req, res) => {
     "SELECT user_id,password_hash FROM users WHERE email=?",
     [email],
     async (err, rows) => {
-      if (err || rows.length === 0)
-        return res.json({ success: false });
-
+     if (err || rows.length === 0) {
+  return res.json({ success: false });
+}
       const ok = await bcrypt.compare(password, rows[0].password_hash);
       if (!ok) return res.json({ success: false });
 

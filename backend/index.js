@@ -11,8 +11,11 @@ const productRoutes = require("./routes/products");
 const cartRoutes = require("./routes/cart");
 const wishlistRoutes = require("./routes/wishlist");
 const orderRoutes = require("./routes/orders");
+const addressRoutes = require("./routes/address");
 const adminRoutes = require("./routes/admin");
- const authRoutes = require("./routes/auth"); 
+
+ 
+const authRoutes = require("./routes/auth"); 
 /* ===== APP INIT ===== */
 const app = express();
 console.log("Backend index.js loaded");
@@ -48,11 +51,14 @@ app.use(
 ===================================================== */
 app.use(signupRoutes);
 app.use(loginRoutes);
-app.use("/products", productRoutes);
+app.use("/products",productRoutes);
 app.use(cartRoutes);
 app.use(wishlistRoutes);
 app.use("/orders", orderRoutes);
+app.use(addressRoutes);
 app.use("/admin",adminRoutes);
+
+
 
 /* =====================================================
    STATIC FRONTEND FILES (LAST)

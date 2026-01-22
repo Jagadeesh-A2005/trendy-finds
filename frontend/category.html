@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Category | Trendy Finds</title>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+
+<header class="navbar">
+  <div class="nav-left">
+    <span class="menu-icon">&#9776;</span>
+  </div>
+
+  <div class="nav-center">
+    <span class="brand-name" id="categoryTitle"></span>
+  </div>
+
+  <div class="nav-right">
+    <span id="wishlistBtn">❤️</span>
+    <span id="cartBtn">🛒</span>
+  </div>
+</header>
+
+<aside class="sidebar">
+  <ul>
+    <li><a href="/home.html">Home</a></li>
+    <li><a href="/category.html?cat=men">Men</a></li>
+    <li><a href="/category.html?cat=women">Women</a></li>
+    <li><a href="/category.html?cat=footwear">Footwear</a></li>
+    <li><a href="/category.html?cat=accessories">Accessories</a></li>
+    <li><a href="/orders.html">Orders</a></li>
+  </ul>
+</aside>
+
+<main class="content">
+  <div id="products"></div>
+  <p id="loading">Loading...</p>
+</main>
+
+<script type="module">
+  import { getProducts } from "/src/products.js";
+  import { addWishlist } from "/src/wishlist.js";
+  import { addToCart } from "/src/cart.js";
+
+  const params = new URLSearchParams(location.search);
+  const category = params.get("cat");
+
+  document.getElementById("categoryTitle").textContent =
+    category.toUpperCase();
+
+  const productsDiv = document.getElementById("products");
+  const loading = document.getElementById("loading");
+
+  let page = 1;
+  let isLoading = false;
+
+  async function loadProducts() {
+    if (isLoading) return;
+    isLoading = true;
+
+    const products = await getProducts(page, 10, "", category);
+
+    if (!products.length) {
+      loading.textContent = "No more products";
+      return;
+    }
+
+    products.forEach(p => {
+      const card = document.createElement("div");
+      card.className = "product-card";
+
+      card.innerHTML = `
+        <img src="/images/${p.image}">
+        <h3>${p.name}</h3>
+        <p>₹${p.price}</p>
+        <div class="actions">
+          <button class="wishlist-btn">❤️</button>
+          <button class="cart-btn">🛒</button>
+        </div>
+      `;
+
+      card.onclick = () =>
+        location.href = "/product.html?id=" + p.product_id;
+
+      card.querySelector(".wishlist-btn").onclick = e => {
+        e.stopPropagation();
+        addWishlist(p.product_id);
+      };
+
+      card.querySelector(".cart-btn").onclick = e => {
+        e.stopPropagation();
+        addToCart(p.product_id);
+      };
+
+      productsDiv.appendChild(card);
+    });
+
+    page++;
+    isLoading = false;
+  }
+
+  loadProducts();
+
+  window.addEventListener("scroll", () => {
+    if (
+      window.innerHeight + window.scrollY >=
+      document.body.offsetHeight - 150
+    ) {
+      loadProducts();
+    }
+  });
+</script>
+
+</body>
+</html>
