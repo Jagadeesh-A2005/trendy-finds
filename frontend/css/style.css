@@ -1,0 +1,469 @@
+/* =========================
+   GLOBAL RESET
+========================= */
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: Arial, Helvetica, sans-serif;
+  background: black;
+}
+
+/* =========================
+   HEADER
+========================= */
+.navbar {
+  position: fixed;
+  top: 0;
+  width: 100%;
+  height: 60px;
+  background: rgba(255,255,255,0.75);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 20px;
+  z-index: 1000;
+  backdrop-filter: blur(6px);
+}
+
+.nav-left {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+}
+
+.nav-center {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+}
+
+.brand-name {
+  font-size: 22px;
+  white-space: nowrap;
+}
+
+.nav-right span {
+  margin-left: 15px;
+  cursor: pointer;
+}
+
+/* =========================
+   SIDEBAR
+========================= */
+.sidebar {
+  position: fixed;
+  top: 60px;
+  left: -220px;
+  width: 200px;
+  height: calc(100% - 60px);
+  background: rgba(255,255,255,0.9);
+  transition: left 0.3s ease;
+  z-index: 999;
+}
+
+.sidebar.open {
+  left: 0;
+}
+
+.sidebar ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.sidebar a {
+  display: block;
+  padding: 14px 20px;
+  text-decoration: none;
+  color: #222;
+  font-size: 16px;
+}
+
+.sidebar a:hover {
+  background: rgba(0,0,0,0.05);
+  padding-left: 26px;
+}
+
+/* =========================
+   MAIN CONTENT
+========================= */
+.content {
+  margin-top: 70px;
+  padding: 20px;
+  min-height: 100vh;
+}
+
+/* =========================
+   PRODUCTS GRID
+========================= */
+#products {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 20px;
+}
+
+/* =========================
+   PRODUCT CARD
+========================= */
+.product-card {
+  background: white;
+  padding: 12px;
+  border-radius: 8px;
+  border: 4px solid #c4a923;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  transition: transform .25s, box-shadow .25s;
+}
+
+.product-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 14px 30px rgba(0,0,0,.25);
+}
+
+.product-card img {
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  object-fit: cover;
+  border-radius: 6px;
+}
+
+.product-card h3 {
+  font-size: 15px;
+  margin: 6px 0 0;
+}
+
+.product-card p {
+  font-size: 14px;
+  font-weight: bold;
+  margin: 0;
+}
+
+/* =========================
+   PRODUCT DETAILS PAGE
+========================= */
+.product-detail-wrapper {
+  display: flex;
+  justify-content: center;
+  margin-top: 80px;
+}
+
+.product-image-box {
+  position: relative;
+}
+
+.product-image-box img {
+  width: 460px;
+  border-radius: 10px;
+}
+
+.product-action-icons {
+  position: absolute;
+  top: 10px;
+  right: -60px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+/* =========================
+   WISHLIST / CART ICONS
+========================= */
+.wishlist-icon {
+  background: white;
+  border: 2px solid black;
+  border-radius: 50%;
+  padding: 6px;
+  cursor: pointer;
+  font-size: 22px;
+  transition: transform .2s, color .2s;
+}
+
+.wishlist-icon:hover {
+  transform: scale(1.15);
+}
+
+.wishlist-icon.active {
+  color: red;
+}
+
+/* =========================
+   PRODUCT INFO
+========================= */
+.product-info {
+  margin-top: 40px;
+  padding: 30px 20px;
+  background: white;
+  text-align: center;
+}
+
+/* =========================
+   ADDRESS PAGE
+========================= */
+.address-card {
+  background: white;
+  padding: 12px;
+  border-radius: 6px;
+  margin-bottom: 10px;
+  cursor: pointer;
+}
+
+/* =========================
+   BUY BUTTON – TRUCK ANIMATION
+========================= */
+.truck-button {
+  --bg: #2B3044;
+  --success: #16BF78;
+  width: 260px;
+  height: 48px;
+  margin: 30px auto;
+  background: var(--bg);
+  color: #fff;
+  border-radius: 14px;
+  border: none;
+  cursor: pointer;
+  position: relative;
+  overflow: hidden;
+}
+
+.truck-button .default,
+.truck-button .success {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 14px;
+  transition: opacity .3s;
+}
+
+.truck-button .success {
+  opacity: 0;
+  color: var(--success);
+}
+
+.truck-button.done .default {
+  opacity: 0;
+}
+
+.truck-button.done .success {
+  opacity: 1;
+}
+
+/* TRUCK */
+.truck {
+  position: absolute;
+  left: -90px;
+  bottom: 6px;
+  width: 60px;
+  height: 22px;
+  background: #6D58FF;
+  border-radius: 4px;
+}
+
+/* BOX */
+.box {
+  position: absolute;
+  right: 55px;
+  bottom: 28px;
+  width: 14px;
+  height: 14px;
+  background: #DCB97A;
+  opacity: 0;
+  transform: scale(.5);
+}
+/* =========================
+   SEARCH SUGGESTIONS
+========================= */
+.search-suggestions {
+  position: absolute;
+  top: 48px;
+  left: 40px;
+  width: 220px;
+  background: white;
+  border-radius: 6px;
+  box-shadow: 0 6px 20px rgba(0,0,0,0.2);
+  z-index: 2000;
+  display: none;
+  overflow: hidden;
+}
+
+.search-suggestions div {
+  padding: 10px 12px;
+  cursor: pointer;
+  font-size: 14px;
+  border-bottom: 1px solid #eee;
+}
+
+.search-suggestions div:hover {
+  background: rgba(0,0,0,0.05);
+}
+
+/* ANIMATION */
+.truck-button.animation .box {
+  animation: boxIn .5s forwards;
+}
+
+.truck-button.animation .truck {
+  animation: truckMove 3.5s linear forwards;
+}
+
+@keyframes truckMove {
+  to { left: 360px; }
+}
+
+@keyframes boxIn {
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+/* =========================
+   RESPONSIVE
+========================= */
+@media (max-width: 900px) {
+  #products { grid-template-columns: repeat(3, 1fr); }
+}
+
+@media (max-width: 600px) {
+  #products { grid-template-columns: repeat(2, 1fr); }
+}
+/* ================= USER ORDERS PAGE ================= */
+
+.page-heading {
+  color: #fff;
+  margin-bottom: 20px;
+}
+
+.orders-grid {
+  display: grid;
+  gap: 20px;
+}
+
+/* Desktop / Laptop: 3 per row */
+@media (min-width: 1024px) {
+  .orders-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+/* Tablet & Mobile: 2 per row */
+@media (max-width: 1023px) {
+  .orders-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+.order-card {
+  background: #111;
+  border-radius: 12px;
+  overflow: hidden;
+  border: 1px solid #222;
+  transition: transform 0.2s ease;
+}
+
+.order-card:hover {
+  transform: translateY(-4px);
+}
+
+.order-card img {
+  width: 100%;
+  height: 200px;
+  object-fit: cover;
+}
+
+.order-info {
+  padding: 14px;
+}
+
+.order-info h3 {
+  font-size: 16px;
+  color: #fff;
+  margin-bottom: 6px;
+}
+
+.order-info .price {
+  color: #0f9d58;
+  font-weight: 600;
+  margin-bottom: 4px;
+}
+
+.order-info .date {
+  font-size: 13px;
+  color: #aaa;
+}
+/* ================= USER ORDERS PAGE FIX ================= */
+
+/* Ensure content text is visible on black background */
+.content {
+  color: #ffffff;
+}
+
+/* Orders page heading */
+.page-heading {
+  font-size: 22px;
+  font-weight: 600;
+  margin-bottom: 20px;
+  color: #ffffff;
+}
+
+/* Orders grid container */
+.orders-grid {
+  display: grid;
+  gap: 20px;
+}
+
+/* Desktop: 3 per row */
+@media (min-width: 1024px) {
+  .orders-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+/* Mobile: 2 per row */
+@media (max-width: 1023px) {
+  .orders-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+/* Order card */
+.order-card {
+  background: #111;
+  border: 1px solid #222;
+  border-radius: 12px;
+  overflow: hidden;
+}
+
+/* Product image */
+.order-card img {
+  width: 100%;
+  height: 200px;
+  object-fit: cover;
+}
+
+/* Card text */
+.order-info {
+  padding: 14px;
+}
+
+.order-info h3 {
+  color: #ffffff;
+  font-size: 16px;
+  margin-bottom: 6px;
+}
+
+.order-info .price {
+  color: #0f9d58;
+  font-weight: 600;
+}
+
+.order-info .date {
+  font-size: 13px;
+  color: #aaaaaa;
+}

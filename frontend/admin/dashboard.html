@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Admin Dashboard | Trendy Finds</title>
+
+  <!-- Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+
+<link rel="stylesheet" href="/css/dashboard.css">
+
+
+  <!-- Charts -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+
+<body>
+
+<!-- Background -->
+<div class="background"></div>
+<div class="orb orb-1"></div>
+<div class="orb orb-2"></div>
+<div class="orb orb-3"></div>
+
+<div class="dashboard">
+
+  <!-- SIDEBAR -->
+  <aside class="sidebar">
+    <div class="sidebar-header">
+      <div class="logo">TF</div>
+      <span class="logo-text">Trendy Finds</span>
+    </div>
+
+    <ul class="nav-menu">
+      <li class="nav-item">
+        <a class="nav-link active">Dashboard</a>
+      </li>
+
+      <li class="nav-item" id="ordersNav">
+        <a class="nav-link">Orders</a>
+      </li>
+
+      <li class="nav-item" id="productsNav">
+        <a class="nav-link">Products</a>
+      </li>
+
+      <li class="nav-item" id="logoutBtn">
+        <a class="nav-link">Logout</a>
+      </li>
+    </ul>
+  </aside>
+
+  <!-- MAIN -->
+  <main class="main-content">
+
+    <!-- HEADER -->
+    <div class="page-header">
+      <h1 class="page-title">Dashboard</h1>
+    </div>
+
+    <!-- STATS -->
+    <section class="stats-grid">
+
+      <div class="glass-card stat-card">
+        <h3>Total Revenue</h3>
+        <div class="stat-value" id="revenue">₹0</div>
+      </div>
+
+      <div class="glass-card stat-card">
+        <h3>Total Orders</h3>
+        <div class="stat-value" id="orders">0</div>
+      </div>
+
+    </section>
+
+    <!-- CHARTS -->
+    <section class="content-grid">
+
+      <div class="glass-card">
+        <h3>Revenue (Last 7 Days)</h3>
+        <canvas id="revenueChart"></canvas>
+      </div>
+
+      <div class="glass-card">
+        <h3>Top Viewed Products</h3>
+        <canvas id="viewsChart"></canvas>
+      </div>
+
+    </section>
+
+  </main>
+</div>
+
+<script src="/admin/dashboard.js"></script>
+</body>
+</html>

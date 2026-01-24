@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Admin Orders | Trendy Finds</title>
+
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+ <link rel="stylesheet" href="/css/dashboard.css">
+
+</head>
+<body>
+
+<!-- Glass Background -->
+<div class="background"></div>
+<div class="orb orb-1"></div>
+<div class="orb orb-2"></div>
+<div class="orb orb-3"></div>
+
+<div class="dashboard">
+
+  <!-- SIDEBAR -->
+  <aside class="sidebar">
+    <div class="sidebar-header">
+      <div class="logo">TF</div>
+      <span class="logo-text">Trendy Finds</span>
+    </div>
+
+    <ul class="nav-menu">
+      <li class="nav-item"><a class="nav-link" href="/admin/dashboard.html">Dashboard</a></li>
+      <li class="nav-item active"><a class="nav-link">Orders</a></li>
+      <li class="nav-item"><a class="nav-link" href="/admin/products.html">Products</a></li>
+      <li class="nav-item" id="logoutBtn"><a class="nav-link">Logout</a></li>
+    </ul>
+  </aside>
+
+  <!-- MAIN -->
+  <main class="main-content">
+    <h1 class="page-title">Orders</h1>
+
+    <div class="glass-card">
+      <h3>All Orders</h3>
+
+      <!-- LOADING -->
+      <p id="loading">Loading orders...</p>
+
+      <!-- ✅ TABLE STRUCTURE REQUIRED BY JS -->
+      <table class="data-table" id="ordersTable">
+        <thead>
+          <tr>
+            <th>Order ID</th>
+            <th>User</th>
+            <th>Product</th>
+            <th>Total</th>
+            <th>Status</th>
+            <th>Date</th>
+          </tr>
+        </thead>
+        <tbody></tbody>
+      </table>
+
+    </div>
+  </main>
+</div>
+
+<script src="/admin/orders.js"></script>
+</body>
+</html>

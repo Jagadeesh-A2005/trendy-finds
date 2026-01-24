@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Admin Products | Trendy Finds</title>
+
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/dashboard.css">
+
+</head>
+<body>
+
+<!-- Glass Background -->
+<div class="background"></div>
+<div class="orb orb-1"></div>
+<div class="orb orb-2"></div>
+<div class="orb orb-3"></div>
+
+<div class="dashboard">
+
+  <!-- SIDEBAR -->
+  <aside class="sidebar">
+    <div class="sidebar-header">
+      <div class="logo">TF</div>
+      <span class="logo-text">Trendy Finds</span>
+    </div>
+
+    <ul class="nav-menu">
+      <li class="nav-item"><a class="nav-link" href="/admin/dashboard.html">Dashboard</a></li>
+      <li class="nav-item"><a class="nav-link" href="/admin/orders.html">Orders</a></li>
+      <li class="nav-item active"><a class="nav-link">Products</a></li>
+      
+      <li class="nav-item" id="logoutBtn"><a class="nav-link">Logout</a></li>
+    </ul>
+  </aside>
+
+  <!-- MAIN -->
+  <main class="main-content">
+    <h1 class="page-title">Products</h1>
+
+    <div class="glass-card">
+
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:16px;">
+        <h3>Manage Products</h3>
+        <button id="addProductBtn" >+ Add Product</button>
+      </div>
+
+      <!-- LOADING -->
+      <p id="loading">Loading products...</p>
+
+      <!-- ✅ TABLE STRUCTURE REQUIRED BY JS -->
+      <table class="data-table" id="productsTable">
+        <thead>
+          <tr>
+            <th>ID</th>
+            <th>Name</th>
+            <th>Price</th>
+            <th>Stock</th>
+            <th>Status</th>
+          </tr>
+        </thead>
+        <tbody></tbody>
+      </table>
+
+    </div>
+  </main>
+</div>
+
+<script src="/admin/products.js"></script>
+</body>
+</html>

@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Trendy Finds</title>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+
+<!-- ================= HEADER ================= -->
+<header class="navbar">
+  <div class="nav-left">
+    <span class="menu-icon">&#9776;</span>
+    <input type="text" id="searchInput" placeholder="Search products">
+    <div id="searchSuggestions" class="search-suggestions"></div>
+  </div>
+
+  <div class="nav-center">
+    <span class="brand-name">—— 𝒯𝓇𝑒𝓃𝒹𝓎 𝐹𝒾𝓃𝒹𝓈 ——</span>
+  </div>
+
+  <div class="nav-right">
+    <span id="wishlistBtn">❤️</span>
+    <span id="cartBtn">🛒</span>
+  </div>
+</header>
+
+<!-- ================= SIDEBAR ================= -->
+<aside class="sidebar">
+  <ul>
+    <li><a href="/home.html">Home</a></li>
+   <li><a href="/category.html?cat=men">Men</a></li>
+<li><a href="/category.html?cat=women">Women</a></li>
+<li><a href="/category.html?cat=footwear">Footwear</a></li>
+<li><a href="/category.html?cat=accessories">Accessories</a></li>
+
+    <li><a href="/orders.html">Orders</a></li>
+  </ul>
+</aside>
+
+<!-- ================= CONTENT ================= -->
+<main class="content">
+  <div id="products"></div>
+  <p id="loading">Loading...</p>
+</main>
+
+<!-- ================= LOGIC ================= -->
+<script type="module">
+  import { getProducts, getSuggestions } from "/src/products.js";
+  import { addWishlist } from "/src/wishlist.js";
+  import { addToCart } from "/src/cart.js";
+
+  const productsDiv = document.getElementById("products");
+  const loading = document.getElementById("loading");
+  const menuIcon = document.querySelector(".menu-icon");
+  const sidebar = document.querySelector(".sidebar");
+  const cartBtn = document.getElementById("cartBtn");
+  const wishlistBtn = document.getElementById("wishlistBtn");
+  const searchInput = document.getElementById("searchInput");
+  const suggestionBox = document.getElementById("searchSuggestions");
+
+  let page = 1;
+  let isLoading = false;
+  let currentSearch = "";
+  let isSearching = false;
+  let searchTimer = null;
+
+  /* ---------------- MENU ---------------- */
+  menuIcon.onclick = () => sidebar.classList.toggle("open");
+  cartBtn.onclick = () => (location.href = "/cart.html");
+  wishlistBtn.onclick = () => (location.href = "/wishlist.html");
+
+  /* ---------------- LOAD PRODUCTS ---------------- */
+  async function loadProducts(reset = false) {
+    if (isLoading) return;
+    isLoading = true;
+
+    if (reset) {
+      page = 1;
+      productsDiv.innerHTML = "";
+      loading.textContent = "Loading...";
+    }
+
+    loading.style.display = "block";
+
+    try {
+      const products = await getProducts(page, 10, currentSearch);
+
+      if (!products.length) {
+        loading.textContent =
+          page === 1 ? "No products found" : "No more products";
+        isLoading = false;
+        return;
+      }
+
+      products.forEach(p => {
+        const card = document.createElement("div");
+        card.className = "product-card";
+
+        card.innerHTML = `
+          <img src="/images/${p.image}" alt="${p.name}">
+          <h3>${p.name}</h3>
+          <p>₹${p.price}</p>
+          <div class="actions">
+            <button class="wishlist-btn">❤️</button>
+            <button class="cart-btn">🛒</button>
+          </div>
+        `;
+
+        card.onclick = () =>
+          (location.href = "/product.html?id=" + p.product_id);
+
+        card.querySelector(".wishlist-btn").onclick = e => {
+          e.stopPropagation();
+          addWishlist(p.product_id).catch(() =>
+            alert("Login required")
+          );
+        };
+
+        card.querySelector(".cart-btn").onclick = e => {
+          e.stopPropagation();
+          addToCart(p.product_id).catch(() =>
+            alert("Login required")
+          );
+        };
+
+        productsDiv.appendChild(card);
+      });
+
+      page++;
+    } catch (err) {
+      console.error(err);
+      loading.textContent = "Failed to load products";
+    }
+
+    isLoading = false;
+  }
+
+  /* ---------------- SEARCH INPUT ---------------- */
+  searchInput.addEventListener("input", () => {
+    const value = searchInput.value.trim();
+    currentSearch = value;
+    isSearching = true;
+
+    clearTimeout(searchTimer);
+
+    if (!value) {
+      isSearching = false;
+      suggestionBox.style.display = "none";
+      loadProducts(true);
+      return;
+    }
+
+    searchTimer = setTimeout(async () => {
+      const list = await getSuggestions(value);
+      renderSuggestions(list);
+    }, 300);
+  });
+
+  /* ---------------- SUGGESTIONS ---------------- */
+  function renderSuggestions(list) {
+    suggestionBox.innerHTML = "";
+
+    if (!list.length) {
+      suggestionBox.style.display = "none";
+      return;
+    }
+
+    list.forEach(item => {
+      const div = document.createElement("div");
+      div.textContent = item.name;
+
+      div.onclick = () => {
+        searchInput.value = item.name;
+        currentSearch = item.name;
+        isSearching = true;
+
+        suggestionBox.style.display = "none";
+
+        page = 1;
+        productsDiv.innerHTML = "";
+        loadProducts(true);
+      };
+
+      suggestionBox.appendChild(div);
+    });
+
+    suggestionBox.style.display = "block";
+  }
+
+  /* ---------------- INITIAL LOAD ---------------- */
+  loadProducts(true);
+
+  /* ---------------- INFINITE SCROLL ---------------- */
+  window.addEventListener("scroll", () => {
+    if (isSearching) return;
+
+    if (
+      window.innerHeight + window.scrollY >=
+      document.body.offsetHeight - 150
+    ) {
+      loadProducts();
+    }
+  });
+</script>
+<!-- ================= FOOTER ================= -->
+<footer class="site-footer">
+  <div class="footer-container">
+
+    <div class="footer-section">
+      <h3>Trendy Finds</h3>
+      <p>Your destination for modern fashion and lifestyle products.</p>
+    </div>
+
+    <div class="footer-section">
+      <h4>Contact</h4>
+      <p>Email: support@trendyfinds.com</p>
+      <p>Phone: +91 9XXXXXXXXX</p>
+    </div>
+
+    <div class="footer-section">
+      <h4>Follow Us</h4>
+      <a href="#">Instagram</a>
+      <a href="#">Twitter</a>
+      <a href="#">Facebook</a>
+    </div>
+
+  </div>
+
+  <div class="footer-bottom">
+    © <span id="year"></span> Trendy Finds. All rights reserved.
+  </div>
+</footer>
+
+<script>
+  document.getElementById("year").textContent = new Date().getFullYear();
+</script>
+
+</body>
+</html>

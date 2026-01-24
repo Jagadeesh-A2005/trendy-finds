@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Login | Trendy Finds</title>
+
+  <!-- RESET & ICONS -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/meyer-reset/2.0/reset.min.css" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.1.2/css/all.min.css" />
+
+  <!-- GLOBAL SITE CSS -->
+  <link rel="stylesheet" href="/css/style.css" />
+
+  <!-- AUTH PAGE CSS -->
+  <link rel="stylesheet" href="/css/auth.css" />
+</head>
+
+<body class="auth-page">
+
+<div class="container">
+
+  <!-- BEAR -->
+  <div class="ear ear--left"></div>
+  <div class="ear ear--right"></div>
+
+  <div class="face" id="bearFace">
+    <div class="eyes" id="bearEyes">
+      <div class="eye eye--left"><div class="glow"></div></div>
+      <div class="eye eye--right"><div class="glow"></div></div>
+    </div>
+    <div class="nose"></div>
+    <div class="mouth">
+      <div class="mouth-hole"></div>
+      <div class="tongue breath"></div>
+    </div>
+  </div>
+
+  <!-- LOGIN FORM -->
+  <div class="tengah">
+    <div class="login">
+
+      <label>
+        <i class="fas fa-envelope"></i>
+        <input
+          id="email"
+          class="username"
+          type="email"
+          placeholder="Email"
+          autocomplete="email"
+          data-track="true"
+          required
+        />
+      </label>
+
+      <label>
+        <i class="fas fa-lock"></i>
+        <input
+          id="password"
+          class="password"
+          type="password"
+          placeholder="Password"
+          autocomplete="current-password"
+          required
+        />
+        <button type="button" class="password-button" id="togglePassword">
+          show
+        </button>
+      </label>
+
+      <button type="button" class="login-button" id="loginBtn">
+        Sign In
+      </button>
+
+      <p id="loginMsg" style="color:red; text-align:center;"></p>
+
+    </div>
+  </div>
+
+  <div class="footer">
+    <p>
+      Don’t have an account?
+      <a href="/signup.html">Sign Up</a>
+    </p>
+  </div>
+
+</div>
+
+<script src="/login.js"></script>
+</body>
+</html>

@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Product | Trendy Finds</title>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+
+<header class="navbar">
+  <div class="nav-left">
+    <span style="cursor:pointer" onclick="history.back()">⬅ Back</span>
+  </div>
+</header>
+
+<main class="product-detail-wrapper">
+  <div class="product-image-box">
+    <img id="productImage" src="" alt="Product">
+
+    <div class="product-action-icons">
+      <button id="wishlistBtn" class="wishlist-icon">❤️</button>
+      <button id="addToCartBtn" class="wishlist-icon">🛒➕</button>
+    </div>
+  </div>
+</main>
+
+<section class="product-info">
+  <h1 id="productName"></h1>
+  <h2 id="productPrice"></h2>
+  <p id="productDesc"></p>
+
+  <button id="buyBtn" class="buy-btn">Buy Now</button>
+</section>
+
+<!-- ================= LOGIC ================= -->
+<script type="module">
+  console.log("PRODUCT PAGE SCRIPT STARTED");
+
+  /* ---------------- GET PRODUCT ID ---------------- */
+  const params = new URLSearchParams(window.location.search);
+  const productId = params.get("id");
+
+  console.log("Product ID:", productId);
+
+  if (!productId) {
+    alert("Invalid product ID");
+    throw new Error("NO PRODUCT ID");
+  }
+
+  /* ---------------- FETCH PRODUCT ---------------- */
+  const res = await fetch(`/products/${productId}`, {
+    credentials: "include"
+  });
+
+  console.log("Fetch status:", res.status);
+
+  const product = await res.json();
+  console.log("Fetched product:", product);
+
+  if (!product || !product.product_id) {
+    alert("Product object invalid");
+    throw new Error("INVALID PRODUCT OBJECT");
+  }
+
+  /* ---------------- RENDER PRODUCT ---------------- */
+  document.getElementById("productImage").src = `/images/${product.image}`;
+  document.getElementById("productName").textContent = product.name;
+  document.getElementById("productPrice").textContent = `₹${product.price}`;
+  document.getElementById("productDesc").textContent =
+    product.description || "";
+
+  console.log("PRODUCT RENDER COMPLETE");
+
+  /* ---------------- ADD TO CART ---------------- */
+  document.getElementById("addToCartBtn").addEventListener("click", async () => {
+    try {
+      const res = await fetch("/cart/add", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        credentials: "include",
+        body: JSON.stringify({ product_id: product.product_id })
+      });
+
+      const data = await res.json();
+
+      if (!data.success) {
+        alert("Login required");
+        return;
+      }
+
+      alert("Added to cart");
+    } catch (err) {
+      console.error("CART ERROR:", err);
+    }
+  });
+
+  /* ---------------- ADD TO WISHLIST ---------------- */
+  document.getElementById("wishlistBtn").addEventListener("click", async () => {
+    try {
+      const res = await fetch("/wishlist/add", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        credentials: "include",
+        body: JSON.stringify({ product_id: product.product_id })
+      });
+
+      const data = await res.json();
+
+      if (!data.success) {
+        alert("Login required");
+        return;
+      }
+
+      document.getElementById("wishlistBtn").classList.toggle("active");
+      alert("Added to wishlist");
+    } catch (err) {
+      console.error("WISHLIST ERROR:", err);
+    }
+  });
+
+  /* ---------------- BUY NOW ---------------- */
+  document.getElementById("buyBtn").addEventListener("click", async () => {
+    try {
+      const res = await fetch("/orders/buy", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        credentials: "include",
+        body: JSON.stringify({ product_id: product.product_id })
+      });
+
+      const data = await res.json();
+
+      if (data.needAddress) {
+        localStorage.setItem("pending_product_id", product.product_id);
+        window.location.href = "/address.html";
+        return;
+      }
+
+      if (!data.success) {
+        alert("Order failed");
+        return;
+      }
+
+      window.location.href = "/orders.html";
+    } catch (err) {
+      console.error("BUY ERROR:", err);
+    }
+  });
+</script>
+
+</body>
+</html>

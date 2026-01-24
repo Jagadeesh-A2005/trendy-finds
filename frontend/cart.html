@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Your Cart</title>
+  <link rel="stylesheet" href="style.css">
+
+  <style>
+    .cart-container {
+      max-width: 800px;
+      margin: 100px auto;
+    }
+    .cart-item {
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      padding: 15px;
+      background: white;
+      margin-bottom: 15px;
+      border-radius: 8px;
+    }
+    .cart-item img {
+      width: 90px;
+      height: 90px;
+      object-fit: cover;
+      border-radius: 6px;
+    }
+    .cart-info {
+      flex: 1;
+    }
+    .qty-controls {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .qty-btn {
+      padding: 6px 12px;
+      font-size: 18px;
+      cursor: pointer;
+    }
+    .remove-btn {
+      background: red;
+      color: white;
+      border: none;
+      padding: 6px 10px;
+      cursor: pointer;
+      border-radius: 4px;
+    }
+    .total {
+      font-size: 20px;
+      font-weight: bold;
+      text-align: right;
+    }
+  </style>
+</head>
+
+<body>
+
+<div class="cart-container">
+  <h2>Your Cart</h2>
+  <div id="cartItems"></div>
+  <div class="total" id="totalPrice"></div>
+</div>
+
+<script>
+async function loadCart() {
+  const res = await fetch("/cart", { credentials: "include" });
+  const items = await res.json();
+
+  const cartDiv = document.getElementById("cartItems");
+  const totalDiv = document.getElementById("totalPrice");
+
+  cartDiv.innerHTML = "";
+  totalDiv.innerText = "";
+
+  if (items.length === 0) {
+    cartDiv.innerHTML = "<p>Your cart is empty</p>";
+    return;
+  }
+
+  let total = 0;
+
+  items.forEach(item => {
+    total += item.price * item.quantity;
+
+    cartDiv.innerHTML += `
+      <div class="cart-item">
+        <img src="/images/${item.image}">
+        <div class="cart-info">
+          <h4>${item.name}</h4>
+          <p>₹${item.price}</p>
+
+          <div class="qty-controls">
+            <button class="qty-btn" onclick="updateQty(${item.id}, 'decrease')">−</button>
+            <span>${item.quantity}</span>
+            <button class="qty-btn" onclick="updateQty(${item.id}, 'increase')">+</button>
+          </div>
+        </div>
+
+        <button class="remove-btn" onclick="removeItem(${item.id})">❌</button>
+      </div>
+    `;
+  });
+
+  totalDiv.innerText = "Total: ₹" + total;
+}
+
+async function updateQty(productId, action) {
+  await fetch("/cart/update", {
+    method: "POST",
+    credentials: "include",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ product_id: productId, action })
+  });
+
+  loadCart();
+}
+
+async function removeItem(productId) {
+  await fetch("/cart/remove", {
+    method: "POST",
+    credentials: "include",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ product_id: productId })
+  });
+
+  loadCart();
+}
+
+loadCart();
+</script>
+
+</body>
+</html>

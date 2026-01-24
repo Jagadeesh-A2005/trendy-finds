@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>My Orders | Trendy Finds</title>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+
+<!-- ================= HEADER ================= -->
+<header class="navbar">
+  <div class="nav-left">
+    <span class="menu-icon">&#9776;</span>
+  </div>
+
+  <div class="nav-center">
+    <span class="brand-name">—— 𝒯𝓇𝑒𝓃𝒹𝓎 𝐹𝒾𝓃𝒹𝓈 ——</span>
+  </div>
+
+  <div class="nav-right">
+    <span id="wishlistBtn">❤️</span>
+    <span id="cartBtn">🛒</span>
+  </div>
+</header>
+
+<!-- ================= SIDEBAR ================= -->
+<aside class="sidebar">
+  <ul>
+    <li><a href="/home.html">Home</a></li>
+    <li><a href="/orders.html">My Orders</a></li>
+    <li><a href="/wishlist.html">Wishlist</a></li>
+    <li><a href="/cart.html">Cart</a></li>
+  </ul>
+</aside>
+
+<!-- ================= CONTENT ================= -->
+<main class="content">
+  <h2 class="page-heading">My Orders</h2>
+
+  <div id="ordersGrid" class="orders-grid"></div>
+  <p id="loading">Loading orders...</p>
+</main>
+
+<!-- ================= FOOTER ================= -->
+<footer class="site-footer">
+  <div class="footer-bottom">
+    © <span id="year"></span> Trendy Finds. All rights reserved.
+  </div>
+</footer>
+
+<script>
+  document.getElementById("year").textContent = new Date().getFullYear();
+</script>
+
+<!-- ================= LOGIC ================= -->
+<script>
+  const menuIcon = document.querySelector(".menu-icon");
+  const sidebar = document.querySelector(".sidebar");
+  const cartBtn = document.getElementById("cartBtn");
+  const wishlistBtn = document.getElementById("wishlistBtn");
+  const ordersGrid = document.getElementById("ordersGrid");
+  const loading = document.getElementById("loading");
+
+  menuIcon.onclick = () => sidebar.classList.toggle("open");
+  cartBtn.onclick = () => location.href = "/cart.html";
+  wishlistBtn.onclick = () => location.href = "/wishlist.html";
+
+  async function loadOrders() {
+    try {
+      const res = await fetch("/orders/user", { credentials: "include" });
+      const orders = await res.json();
+
+      loading.style.display = "none";
+
+      if (!orders.length) {
+        ordersGrid.innerHTML = "<p>No orders found</p>";
+        return;
+      }
+
+      orders.forEach(o => {
+        const card = document.createElement("div");
+        card.className = "order-card";
+
+        card.innerHTML = `
+          <img src="/images/${o.image}" alt="${o.product_name}">
+          <div class="order-info">
+            <h3>${o.product_name}</h3>
+            <p class="price">₹${o.price}</p>
+            <p class="date">
+              Ordered on ${new Date(o.created_at).toLocaleString()}
+            </p>
+          </div>
+        `;
+
+        ordersGrid.appendChild(card);
+      });
+
+    } catch (err) {
+      console.error(err);
+      loading.textContent = "Failed to load orders";
+    }
+  }
+
+  loadOrders();
+</script>
+
+</body>
+</html>
