@@ -10,7 +10,7 @@ router.get("/", (req, res) => {
   const page = Number(req.query.page || 1);
   const limit = Number(req.query.limit || 10);
   const search = req.query.search || "";
-  const category = req.query.category || "";   // ✅ NEW
+  const category = req.query.category || "";
   const offset = (page - 1) * limit;
 
   const params = [];
@@ -22,7 +22,7 @@ router.get("/", (req, res) => {
   }
 
   if (category) {
-    where += " AND category = ?";               // ✅ NEW
+    where += " AND category = ?";
     params.push(category);
   }
 
@@ -30,10 +30,12 @@ router.get("/", (req, res) => {
 
   shopDB.query(
     `
-    SELECT 
+    SELECT
       product_id,
       name,
       price,
+      original_price,
+      discount_percent,
       image
     FROM products
     ${where}

@@ -2,9 +2,14 @@ const tbody = document.querySelector("#productsTable tbody");
 const loading = document.getElementById("loading");
 const addBtn = document.getElementById("addProductBtn");
 const logoutBtn = document.getElementById("logoutBtn");
+const discountBtn = document.getElementById("discountBtn");
+
+discountBtn.addEventListener("click", () => {
+  location.href = "/admin/discount.html";
+});
 
 addBtn.addEventListener("click", () => {
-  alert("Add Product form will be added next");
+  location.href = "/admin/add-product.html";
 });
 
 /* LOAD PRODUCTS */

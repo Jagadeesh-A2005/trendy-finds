@@ -4,33 +4,274 @@
   <meta charset="UTF-8">
   <title>Product | Trendy Finds</title>
   <link rel="stylesheet" href="/css/style.css">
+  <style>
+    /* Product Page Styles */
+    .product-detail-wrapper {
+      max-width: 1200px;
+      margin: 40px auto;
+      padding: 0 20px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 50px;
+      min-height: calc(100vh - 200px); /* Space for footer */
+    }
+    
+    .product-image-box {
+      flex: 1;
+      min-width: 300px;
+      position: relative;
+    }
+    
+    #productImage {
+      width: 100%;
+      height: 400px;
+      object-fit: contain;
+      background: #f8f9fa;
+      border-radius: 10px;
+      padding: 20px;
+      border: 1px solid #eee;
+    }
+    
+    /* Moved buttons from top-right to bottom of image */
+    .product-action-icons {
+      display: flex;
+      justify-content: center;
+      gap: 15px;
+      margin-top: 20px;
+      width: 100%;
+    }
+    
+    .wishlist-icon {
+      width: 60px;
+      height: 60px;
+      border-radius: 50%;
+      background: white;
+      border: 2px solid #ddd;
+      font-size: 24px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.3s ease;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+    }
+    
+    .wishlist-icon:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+    }
+    
+    #wishlistBtn:hover {
+      background-color: #ffebee;
+      border-color: #ff6b6b;
+    }
+    
+    #addToCartBtn:hover {
+      background-color: #e8f5e9;
+      border-color: #4caf50;
+    }
+    
+    .product-info {
+      flex: 1;
+      min-width: 300px;
+    }
+    
+    #productName {
+      font-size: 32px;
+      font-weight: 700;
+      color: #333;
+      margin-bottom: 15px;
+      line-height: 1.3;
+    }
+    
+    #productPrice {
+      font-size: 28px;
+      font-weight: 600;
+      color: #ff6b6b;
+      margin-bottom: 30px;
+      padding: 10px 0;
+      border-bottom: 2px solid #f0f0f0;
+    }
+    
+    #productDesc {
+      font-size: 16px;
+      line-height: 1.8;
+      color: #666;
+      margin-bottom: 40px;
+      padding: 25px;
+      background: #f9f9f9;
+      border-radius: 8px;
+      border-left: 4px solid #007bff;
+    }
+    
+    .buy-btn {
+      width: 100%;
+      padding: 18px;
+      background: linear-gradient(135deg, #ff6b6b, #ff5252);
+      color: white;
+      border: none;
+      border-radius: 8px;
+      font-size: 18px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      margin-top: 20px;
+    }
+    
+    .buy-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 15px rgba(255, 107, 107, 0.3);
+      background: linear-gradient(135deg, #ff5252, #ff4040);
+    }
+    
+    .buy-btn:active {
+      transform: translateY(0);
+    }
+    
+    /* Back button in header */
+    .nav-left span {
+      color: #666;
+      font-size: 16px;
+      padding: 10px;
+      cursor: pointer;
+      transition: color 0.3s ease;
+    }
+    
+    .nav-left span:hover {
+      color: #007bff;
+    }
+    
+    /* Responsive adjustments */
+    @media (max-width: 768px) {
+      .product-detail-wrapper {
+        flex-direction: column;
+        gap: 30px;
+        margin: 20px auto;
+      }
+      
+      #productImage {
+        height: 300px;
+      }
+      
+      #productName {
+        font-size: 26px;
+      }
+      
+      #productPrice {
+        font-size: 24px;
+      }
+      
+      .wishlist-icon {
+        width: 55px;
+        height: 55px;
+        font-size: 22px;
+      }
+      
+      .product-action-icons {
+        gap: 10px;
+      }
+    }
+    
+    @media (max-width: 480px) {
+      #productImage {
+        height: 250px;
+      }
+      
+      #productName {
+        font-size: 22px;
+      }
+      
+      #productPrice {
+        font-size: 22px;
+      }
+      
+      #productDesc {
+        padding: 15px;
+        font-size: 15px;
+      }
+      
+      .buy-btn {
+        padding: 15px;
+        font-size: 16px;
+      }
+      
+      .wishlist-icon {
+        width: 50px;
+        height: 50px;
+        font-size: 20px;
+      }
+    }
+  </style>
 </head>
 <body>
 
-<header class="navbar">
+<!-- ================= HEADER ================= -->
+<header >
   <div class="nav-left">
     <span style="cursor:pointer" onclick="history.back()">⬅ Back</span>
   </div>
 </header>
 
+<!-- ================= PRODUCT DETAIL ================= -->
 <main class="product-detail-wrapper">
   <div class="product-image-box">
     <img id="productImage" src="" alt="Product">
-
+    
+    <!-- Moved buttons from top-right to here, below the image -->
     <div class="product-action-icons">
+      <!-- Wishlist button (kept exact same ID as your original) -->
       <button id="wishlistBtn" class="wishlist-icon">❤️</button>
+      
+      <!-- Add to Cart button (kept exact same ID as your original) -->
       <button id="addToCartBtn" class="wishlist-icon">🛒➕</button>
     </div>
   </div>
+  
+  <section class="product-info">
+    <!-- Product Name (same ID) -->
+    <h1 id="productName"></h1>
+    
+    <!-- Product Price/Cost (same ID) -->
+    <h2 id="productPrice"></h2>
+    
+    <!-- Product Description (same ID) -->
+    <p id="productDesc"></p>
+    
+    <!-- Buy Now button (same ID) -->
+    <button id="buyBtn" class="buy-btn">Buy Now</button>
+  </section>
 </main>
 
-<section class="product-info">
-  <h1 id="productName"></h1>
-  <h2 id="productPrice"></h2>
-  <p id="productDesc"></p>
+<!-- ================= FOOTER ================= -->
+<footer class="site-footer">
+  <div class="footer-container">
 
-  <button id="buyBtn" class="buy-btn">Buy Now</button>
-</section>
+    <div class="footer-section">
+      <h3>Trendy Finds</h3>
+      <p>Your destination for modern fashion and lifestyle products.</p>
+    </div>
+
+    <div class="footer-section">
+      <h4>Contact</h4>
+      <p>Email: support@trendyfinds.com</p>
+      <p>Phone: +91 9XXXXXXXXX</p>
+    </div>
+
+    <div class="footer-section">
+      <h4>Follow Us</h4>
+      <a href="#">Instagram</a>
+      <a href="#">Twitter</a>
+      <a href="#">Facebook</a>
+    </div>
+
+  </div>
+
+  <div class="footer-bottom">
+    © <span id="year"></span> Trendy Finds. All rights reserved.
+  </div>
+</footer>
 
 <!-- ================= LOGIC ================= -->
 <script type="module">
@@ -146,6 +387,9 @@
       console.error("BUY ERROR:", err);
     }
   });
+
+  /* ---------------- SET CURRENT YEAR IN FOOTER ---------------- */
+  document.getElementById("year").textContent = new Date().getFullYear();
 </script>
 
 </body>

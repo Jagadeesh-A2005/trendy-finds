@@ -112,7 +112,7 @@ body {
   background: white;
   padding: 12px;
   border-radius: 8px;
-  border: 4px solid #c4a923;
+  border: 4px solid #08e1ab;
   cursor: pointer;
   display: flex;
   flex-direction: column;
@@ -204,12 +204,23 @@ body {
 /* =========================
    ADDRESS PAGE
 ========================= */
+/* ================= ADDRESS PAGE – SAVED ADDRESS FIX ================= */
+
 .address-card {
-  background: white;
-  padding: 12px;
-  border-radius: 6px;
-  margin-bottom: 10px;
-  cursor: pointer;
+  background: #ffffff;
+  color: #000000;
+  border: 1px solid #dddddd;
+}
+
+/* Force all text inside address card to black */
+.address-card * {
+  color: #000000 !important;
+}
+
+/* Optional hover */
+.address-card:hover {
+  border-color: #08e1ab;
+  box-shadow: 0 6px 20px rgba(0,0,0,0.15);
 }
 
 /* =========================
@@ -365,6 +376,7 @@ body {
   overflow: hidden;
   border: 1px solid #222;
   transition: transform 0.2s ease;
+  text:black;
 }
 
 .order-card:hover {
@@ -466,4 +478,254 @@ body {
 .order-info .date {
   font-size: 13px;
   color: #aaaaaa;
+}
+/* =========================
+   GLASS FOOTER (MATCH HEADER)
+========================= */
+
+.site-footer {
+  width: 100%;
+  margin-top: 80px;
+  background: rgba(255, 255, 255, 0.75);
+  backdrop-filter: blur(6px);
+  border-top: 1px solid rgba(0,0,0,0.08);
+  color: #111;
+}
+
+.footer-container {
+  max-width: 1200px;
+  margin: auto;
+  padding: 30px 20px;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 30px;
+}
+
+.footer-section h3,
+.footer-section h4 {
+  margin: 0 0 10px;
+  font-weight: bold;
+}
+
+.footer-section p {
+  margin: 4px 0;
+  font-size: 14px;
+}
+
+.footer-section a {
+  display: inline-block;
+  margin-right: 10px;
+  text-decoration: none;
+  color: #111;
+  font-size: 14px;
+  transition: color 0.2s ease;
+}
+
+.footer-section a:hover {
+  color: #000;
+  text-decoration: underline;
+}
+
+/* Bottom bar */
+.footer-bottom {
+  text-align: center;
+  padding: 12px 10px;
+  font-size: 13px;
+  border-top: 1px solid rgba(0,0,0,0.1);
+}
+
+/* =========================
+   FOOTER RESPONSIVE
+========================= */
+@media (max-width: 800px) {
+  .footer-container {
+    grid-template-columns: 1fr;
+    text-align: center;
+  }
+
+  .footer-section a {
+    display: inline-block;
+    margin: 6px;
+  }
+}
+/* =========================
+   FIX PRODUCT TEXT VISIBILITY
+========================= */
+
+.product-card h3 {
+  color: #111;
+}
+
+.product-card p {
+  color: #111;
+}
+/* =========================
+   USER ORDER ADDRESS VISIBILITY FIX
+========================= */
+/* =========================
+   ORDER ADDRESS CARD (WHITE BG + BLACK TEXT)
+========================= */
+
+.order-address {
+  background: #ffffff;
+  color: #000000;
+  padding: 10px 12px;
+  border-radius: 8px;
+  margin-top: 10px;
+  line-height: 1.4;
+}
+
+.order-address strong {
+  color: #000000;
+  font-weight: 600;
+}
+
+.order-address small {
+  color: #333333;
+}
+.order-top {
+  display: flex;
+  gap: 30px;
+}
+
+.product-image img {
+  width: 320px;
+  border-radius: 10px;
+}
+
+.order-bottom {
+  display: flex;
+  gap: 30px;
+  margin-top: 40px;
+}
+
+.tracking,
+.packing-video {
+  flex: 1;
+  background: white;
+  padding: 16px;
+  border-radius: 8px;
+}
+
+@media (max-width: 768px) {
+  .order-top,
+  .order-bottom {
+    flex-direction: column;
+  }
+}
+/* ================= ORDER DETAILS PAGE ================= */
+
+.order-details {
+  color: #ffffff;
+}
+
+.order-top {
+  display: flex;
+  gap: 30px;
+  margin-bottom: 40px;
+}
+
+.product-image img {
+  width: 350px;
+  border-radius: 10px;
+}
+
+.product-info h2 {
+  margin-bottom: 10px;
+}
+
+.product-info p {
+  margin-bottom: 10px;
+}
+
+.billing-box {
+  margin-top: 20px;
+  background: #111;
+  padding: 15px;
+  border-radius: 8px;
+}
+
+.order-bottom {
+  display: flex;
+  gap: 30px;
+}
+
+.address-card {
+  flex: 1;
+  background: #ffffff;
+  color: #000000;
+  padding: 15px;
+  border-radius: 8px;
+}
+
+.address-card * {
+  color: #000000;
+}
+
+.video-card {
+  flex: 1;
+  background: #111;
+  padding: 15px;
+  border-radius: 8px;
+}
+
+.video-card video {
+  width: 100%;
+  border-radius: 6px;
+}
+
+/* RESPONSIVE */
+@media (max-width: 900px) {
+  .order-top,
+  .order-bottom {
+    flex-direction: column;
+  }
+
+  .product-image img {
+    width: 100%;
+  }
+}
+/* ================= TRACKING ================= */
+
+.tracking-card {
+  flex: 1;
+  background: #111;
+  padding: 15px;
+  border-radius: 8px;
+  color: #fff;
+}
+
+.tracking-steps {
+  list-style: none;
+  padding: 0;
+  margin-top: 10px;
+}
+
+.tracking-steps li {
+  padding: 10px 12px;
+  margin-bottom: 8px;
+  border-left: 4px solid #444;
+  background: #1a1a1a;
+  color: #aaa;
+  border-radius: 4px;
+}
+
+.tracking-steps li.active {
+  border-color: #08e1ab;
+  color: #08e1ab;
+  font-weight: 600;
+}
+
+.cancel-btn {
+  background: #ff4d4d;
+  color: #fff;
+  border: none;
+  padding: 10px 16px;
+  border-radius: 6px;
+  cursor: pointer;
+  margin-top: 15px;
+}
+
+.cancel-btn:hover {
+  background: #e60000;
 }

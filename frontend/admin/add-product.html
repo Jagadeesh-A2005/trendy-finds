@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Add Product | Admin</title>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/dashboard.css">
+</head>
+<body>
+
+<div class="background"></div>
+<div class="orb orb-1"></div>
+<div class="orb orb-2"></div>
+
+<div class="dashboard">
+
+  <aside class="sidebar">
+    <div class="sidebar-header">
+      <div class="logo">TF</div>
+      <span class="logo-text">Trendy Finds</span>
+    </div>
+    <ul class="nav-menu">
+      <li class="nav-item"><a class="nav-link" href="/admin/products.html">← Back</a></li>
+    </ul>
+  </aside>
+
+  <main class="main-content">
+    <h1 class="page-title">Add Product</h1>
+
+    <div class="glass-card">
+
+      <form id="productForm">
+
+        <label>Name</label>
+        <input type="text" name="name" required>
+
+        <label>Description</label>
+        <textarea name="description"></textarea>
+
+        <label>Price</label>
+        <input type="number" name="price" required>
+
+        <label>Stock</label>
+        <input type="number" name="stock" required>
+
+        <label>Category</label>
+        <select name="category">
+          <option value="men">Men</option>
+          <option value="women">Women</option>
+          <option value="footwear">Footwear</option>
+          <option value="accessories">Accessories</option>
+        </select>
+
+        <label>Image</label>
+        <input type="file" name="image" accept="image/*" required>
+
+        <label>
+          <input type="checkbox" name="is_active" checked>
+          Active
+        </label>
+
+        <button type="submit">Add Product</button>
+
+      </form>
+
+    </div>
+  </main>
+
+</div>
+
+<script src="/admin/add-product.js"></script>
+</body>
+</html>

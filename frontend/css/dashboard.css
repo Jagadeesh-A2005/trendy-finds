@@ -78,13 +78,22 @@
 
 /* ================= SIDEBAR ================= */
 .dashboard .sidebar {
-  width: 280px;
-  padding: 26px;
-  background: var(--glass-bg);
-  backdrop-filter: blur(22px);
-  -webkit-backdrop-filter: blur(22px);
-  border-right: 1px solid var(--glass-border);
+  position: fixed;
+  top: 0;
+  left: 0;
+  height: 100vh;
+  width: 260px;
+  background: linear-gradient(
+    180deg,
+    #255347,   /* dark emerald */
+    #047857,   /* emerald */
+    #059669    /* light emerald */
+  );
+  overflow: hidden;
+  z-index: 10;
 }
+
+
 
 .dashboard .sidebar-header {
   display: flex;
@@ -138,9 +147,12 @@
 
 /* ================= MAIN ================= */
 .dashboard .main-content {
-  flex: 1;
-  padding: 32px;
+  margin-left: 260px; /* SAME as sidebar width */
+  height: 100vh;
+  overflow-y: auto; /* ✅ only main content scrolls */
+  padding: 30px;
 }
+
 
 /* ================= HEADER ================= */
 .dashboard .page-title {

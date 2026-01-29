@@ -77,23 +77,28 @@
         return;
       }
 
-      orders.forEach(o => {
-        const card = document.createElement("div");
-        card.className = "order-card";
+    orders.forEach(o => {
+  const card = document.createElement("div");
+  card.className = "order-card";
 
-        card.innerHTML = `
-          <img src="/images/${o.image}" alt="${o.product_name}">
-          <div class="order-info">
-            <h3>${o.product_name}</h3>
-            <p class="price">₹${o.price}</p>
-            <p class="date">
-              Ordered on ${new Date(o.created_at).toLocaleString()}
-            </p>
-          </div>
-        `;
+  card.innerHTML = `
+    <img src="/images/${o.image}" alt="${o.product_name}">
+    <div class="order-info">
+      <h3>${o.product_name}</h3>
+      <p class="price">₹${o.price}</p>
+      <p class="date">
+        Ordered on ${new Date(o.created_at).toLocaleString()}
+      </p>
+    </div>
+  `;
 
-        ordersGrid.appendChild(card);
-      });
+  card.addEventListener("click", () => {
+    location.href = `/order-details.html?order_id=${o.order_id}`;
+  });
+
+  ordersGrid.appendChild(card);
+});
+
 
     } catch (err) {
       console.error(err);
@@ -103,6 +108,8 @@
 
   loadOrders();
 </script>
+<script type="module" src="/src/orders.js"></script>
+
 
 </body>
 </html>

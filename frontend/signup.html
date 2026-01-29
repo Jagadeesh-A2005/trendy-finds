@@ -4,29 +4,31 @@
   <meta charset="UTF-8" />
   <title>Sign Up | Trendy Finds</title>
 
+  <!-- RESET & ICONS -->
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/meyer-reset/2.0/reset.min.css" />
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.1.2/css/all.min.css" />
 
   <!-- GLOBAL SITE CSS -->
-  <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="/css/style.css" />
 
-  <!-- AUTH PAGE CSS ONLY -->
-  <link rel="stylesheet" href="auth.css" />
-
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/lodash.js/4.17.5/lodash.min.js"></script>
-  <script src="signup.js" defer></script>
+  <!-- AUTH PAGE CSS -->
+  <link rel="stylesheet" href="/css/auth.css" />
+  
+  <!-- Add meta for better mobile view -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
 </head>
 
 <body class="auth-page">
+  <!-- Floating background elements -->
+  <div class="floating-orb"></div>
+  <div class="floating-orb"></div>
 
 <div class="container">
+  <h3 style="text-align: center; color: white; margin-bottom: 30px;">—— 𝒯𝓇𝑒𝓃𝒹𝓎 𝐹𝒾𝓃𝒹𝓈 ——</h3>
 
-  <!-- ANIMATION -->
-  <div class="ear ear--left"></div>
-  <div class="ear ear--right"></div>
-
-  <div class="face">
-    <div class="eyes">
+  <!-- BEAR FACE -->
+  <div class="face" id="bearFace">
+    <div class="eyes" id="bearEyes">
       <div class="eye eye--left"><div class="glow"></div></div>
       <div class="eye eye--right"><div class="glow"></div></div>
     </div>
@@ -43,39 +45,88 @@
 
       <label>
         <i class="fas fa-user"></i>
-        <input class="username" type="text" placeholder="Full Name" />
+        <input
+          id="fullName"
+          class="username"
+          type="text"
+          placeholder="Full Name"
+          autocomplete="name"
+          required
+        />
       </label>
 
       <label>
         <i class="fas fa-envelope"></i>
-        <input class="email" type="email" placeholder="Email" />
+        <input
+          id="email"
+          class="email"
+          type="email"
+          placeholder="Email"
+          autocomplete="email"
+          required
+        />
       </label>
 
       <label>
         <i class="fas fa-lock"></i>
-        <input class="password" type="password" placeholder="Password" />
-        <button type="button" class="password-button">show</button>
+        <input
+          id="password"
+          class="password"
+          type="password"
+          placeholder="Password"
+          autocomplete="new-password"
+          required
+        />
+        <button type="button" class="password-button" id="togglePassword">
+          <i class="fas fa-eye"></i>
+        </button>
       </label>
 
       <label>
         <i class="fas fa-lock"></i>
-        <input class="confirm-password" type="password" placeholder="Re-enter Password" />
+        <input
+          id="confirmPassword"
+          class="confirm-password"
+          type="password"
+          placeholder="Confirm Password"
+          autocomplete="new-password"
+          required
+        />
+        <button type="button" class="password-button" id="toggleConfirmPassword">
+          <i class="fas fa-eye"></i>
+        </button>
       </label>
 
-      <button class="login-button">Create Account</button>
-      <p id="signupMsg" style="color:red;text-align:center;"></p>
+      <button type="button" class="login-button" id="signupBtn">
+        <span class="btn-text">Create Account</span>
+        <div class="btn-loader"></div>
+      </button>
+
+      <div class="divider">
+        <span>or</span>
+      </div>
+
+      <button type="button" class="social-btn google-btn">
+        <i class="fab fa-google"></i> Continue with Google
+      </button>
+      
+      <p>
+        Already have an account?
+        <a href="login.html" class="footer-link">Sign In</a>
+      </p>
+      
+      <p class="forgot-link">
+        By signing up, you agree to our 
+        <a href="/terms.html">Terms & Conditions</a>
+      </p>
+
+      <p id="signupMsg" class="login-msg"></p>
 
     </div>
   </div>
 
-  <div class="footer">
-    <p>
-      Already have an account?
-      <a href="login.html">Sign In</a>
-    </p>
-  </div>
-
 </div>
 
+<script src="../backend/routes/auth.js"></script>
 </body>
 </html>

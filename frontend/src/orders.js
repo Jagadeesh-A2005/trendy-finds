@@ -1,11 +1,14 @@
+console.log("user orders.js loaded");
+
 const express = require("express");
 const router = express.Router();
 const shopDB = require("../config/shop-db");
 
 /* =====================================
    BUY NOW (SINGLE PRODUCT)
+   URL: POST /orders/buy
 ===================================== */
-router.post("/orders/buy", (req, res) => {
+router.post("/buy", (req, res) => {
   const userId = req.session.user_id;
   const { product_id } = req.body;
 
@@ -24,7 +27,7 @@ router.post("/orders/buy", (req, res) => {
 
       const price = rows[0].price;
 
-      /* 2️⃣ Simulate payment delay (2 sec) */
+      /* 2️⃣ Simulate payment delay */
       setTimeout(() => {
 
         /* 3️⃣ Create order */
@@ -32,16 +35,26 @@ router.post("/orders/buy", (req, res) => {
           "INSERT INTO orders (user_id, total_amount, status) VALUES (?,?,?)",
           [userId, price, "pending"],
           (err, result) => {
-            if (err) return res.status(500).json({ success: false });
+            if (err) {
+              console.error(err);
+              return res.status(500).json({ success: false });
+            }
 
             const orderId = result.insertId;
 
             /* 4️⃣ Create order item */
             shopDB.query(
-              "INSERT INTO order_items (order_id, product_id, quantity, price) VALUES (?,?,?,?)",
+              `
+              INSERT INTO order_items
+              (order_id, product_id, quantity, price)
+              VALUES (?,?,?,?)
+              `,
               [orderId, product_id, 1, price],
               err => {
-                if (err) return res.status(500).json({ success: false });
+                if (err) {
+                  console.error(err);
+                  return res.status(500).json({ success: false });
+                }
 
                 res.json({
                   success: true,
@@ -52,7 +65,7 @@ router.post("/orders/buy", (req, res) => {
           }
         );
 
-      }, 2000); // ⏱ 2 second pause
+      }, 2000);
     }
   );
 });
