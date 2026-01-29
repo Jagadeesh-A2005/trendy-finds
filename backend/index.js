@@ -5,7 +5,7 @@ const cors = require("cors");
 const path = require("path");
 
 /* ===== ROUTES ===== */
-const signupRoutes = require("./routes/signup");
+
 const loginRoutes = require("./routes/login");
 const productRoutes = require("./routes/products");
 const cartRoutes = require("./routes/cart");
@@ -28,6 +28,7 @@ app.use(
   })
 );
 
+
 /* ===== BODY PARSERS ===== */
 app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
@@ -49,7 +50,8 @@ app.use(
 /* =====================================================
    API ROUTES  (⚠️ MUST COME BEFORE STATIC FILES ⚠️)
 ===================================================== */
-app.use(signupRoutes);
+app.use(authRoutes);
+
 app.use(loginRoutes);
 app.use("/products",productRoutes);
 app.use(cartRoutes);
@@ -74,7 +76,6 @@ app.use("/css", express.static(path.join(FRONTEND_PATH, "css")));
 app.get("/", (req, res) => {
   res.redirect("/login.html");
 });
-
 /* ===== SERVER ===== */
 app.listen(4000, () => {
   console.log("Server running at http://localhost:4000");

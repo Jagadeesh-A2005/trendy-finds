@@ -130,13 +130,14 @@ router.get("/user", sessionAuth, (req, res) => {
 router.get("/admin/orders", adminOnly, (req, res) => {
   shopDB.query(
     `
-    SELECT
-      o.id AS order_id,
-      u.email,
-      p.name AS product_name,
-      o.total_amount,
-      o.status,
-      o.created_at
+  SELECT
+  o.id AS order_id,
+  u.email,
+  p.name AS product_name,
+  o.total_amount,
+  o.status,
+  o.created_at,
+  o.packing_video
     FROM orders o
     JOIN order_items oi ON o.id = oi.order_id
     JOIN products p ON oi.product_id = p.product_id
@@ -159,6 +160,132 @@ router.post("/admin/orders/update", adminOnly, (req, res) => {
     "UPDATE orders SET status=? WHERE id=?",
     [status, order_id],
     () => res.json({ success: true })
+  );
+});
+/* =========================
+   ADMIN: UPDATE PACKING VIDEO
+========================= */
+router.post("/admin/orders/video", adminOnly, (req, res) => {
+  const { order_id, packing_video } = req.body;
+
+  shopDB.query(
+    "UPDATE orders SET packing_video=? WHERE id=?",
+    [packing_video, order_id],
+    err => {
+      if (err) {
+        console.error(err);
+        return res.json({ success: false });
+      }
+      res.json({ success: true });
+    }
+  );
+});
+/* =====================================================
+   USER: SINGLE ORDER DETAILS
+===================================================== */
+router.get("/:orderId", sessionAuth, (req, res) => {
+  const userId = req.session.user_id;
+  const orderId = req.params.orderId;
+
+  shopDB.query(
+    `
+    SELECT
+      o.id AS order_id,
+      o.total_amount,
+      o.status,
+      o.created_at,
+      o.packing_video,
+
+      p.product_id,
+      p.name,
+      p.description,
+      p.price,
+      p.image,
+
+      oa.recipient_name,
+      oa.phone,
+      oa.flat_line,
+      oa.city,
+      oa.pincode
+
+    FROM orders o
+    JOIN order_items oi ON o.id = oi.order_id
+    JOIN products p ON oi.product_id = p.product_id
+    JOIN order_addresses oa ON o.id = oa.order_id
+    WHERE o.id = ? AND o.user_id = ?
+    `,
+    [orderId, userId],
+    (err, rows) => {
+      if (err || rows.length === 0) {
+        return res.status(404).json({ success: false });
+      }
+      res.json(rows[0]);
+    }
+  );
+});
+/* =====================================================
+   USER: CANCEL ORDER
+   Only if status = pending
+===================================================== */
+router.post("/cancel", sessionAuth, (req, res) => {
+  const userId = req.session.user_id;
+  const { order_id } = req.body;
+
+  if (!order_id) {
+    return res.status(400).json({ success: false });
+  }
+
+  // 1️⃣ Check order belongs to user & is pending
+  shopDB.query(
+    `
+    SELECT o.status, oi.product_id, oi.quantity
+    FROM orders o
+    JOIN order_items oi ON o.id = oi.order_id
+    WHERE o.id = ? AND o.user_id = ?
+    `,
+    [order_id, userId],
+    (err, rows) => {
+      if (err || rows.length === 0) {
+        return res.status(403).json({ success: false });
+      }
+
+      if (rows[0].status !== "pending") {
+        return res.json({
+          success: false,
+          message: "Order cannot be cancelled"
+        });
+      }
+
+      const { product_id, quantity } = rows[0];
+
+      // 2️⃣ Restore stock
+      shopDB.query(
+        "UPDATE products SET stock = stock + ? WHERE product_id = ?",
+        [quantity, product_id],
+        err => {
+          if (err) return res.status(500).json({ success: false });
+
+          // 3️⃣ Delete order data (order_items → addresses → orders)
+          shopDB.query(
+            "DELETE FROM order_items WHERE order_id = ?",
+            [order_id],
+            () => {
+              shopDB.query(
+                "DELETE FROM order_addresses WHERE order_id = ?",
+                [order_id],
+                () => {
+                  shopDB.query(
+                    "DELETE FROM orders WHERE id = ?",
+                    [order_id],
+                    () => res.json({ success: true })
+                  );
+                }
+              );
+            }
+          );
+        }
+      );
+    }
   );
 });
 

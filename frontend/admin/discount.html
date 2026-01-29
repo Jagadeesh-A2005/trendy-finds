@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Apply Discount | Admin</title>
+  <link rel="stylesheet" href="/css/dashboard.css">
+</head>
+<body>
+
+<div class="background"></div>
+
+<div class="dashboard">
+
+  <aside class="sidebar">
+    <div class="sidebar-header">
+      <div class="logo">TF</div>
+      <span class="logo-text">Trendy Finds</span>
+    </div>
+    <ul class="nav-menu">
+      <li class="nav-item"><a class="nav-link" href="/admin/products.html">← Back</a></li>
+    </ul>
+  </aside>
+
+  <main class="main-content">
+    <h1 class="page-title">Apply Discount</h1>
+
+    <div class="glass-card">
+
+      <div style="margin-bottom:16px;">
+        <label>Discount % (10–50)</label>
+        <input type="number" id="discountPercent" min="1" max="90">
+        <span>OR</span>
+        <label>Set New Price</label>
+        <input type="number" id="newPrice">
+        <button id="applyBtn">Apply</button>
+      </div>
+
+      <table class="data-table">
+        <thead>
+          <tr>
+            <th>Select</th>
+            <th>Name</th>
+            <th>Price</th>
+          </tr>
+        </thead>
+        <tbody id="productList"></tbody>
+      </table>
+
+    </div>
+  </main>
+</div>
+
+<script src="/admin/discount.js"></script>
+</body>
+</html>

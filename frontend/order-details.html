@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Order Details | Trendy Finds</title>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+
+<header class="navbar">
+  <div class="nav-center">
+    <span class="brand-name">—— Order Details ——</span>
+  </div>
+</header>
+
+<main class="content">
+
+  <!-- TOP SECTION -->
+  <div class="order-top">
+
+    <!-- LEFT: PRODUCT IMAGE -->
+    <div class="product-image">
+      <img id="productImage">
+    </div>
+
+    <!-- RIGHT: PRODUCT + BILLING -->
+    <div class="product-info">
+      <h2 id="productName"></h2>
+      <p id="productDesc"></p>
+      <h3 id="price"></h3>
+
+      <div class="billing-box">
+  <h3>Billing</h3>
+  <p>
+    <strong>Product Cost:</strong>
+    <span id="billingAmount"></span>
+  </p>
+  <button id="cancelOrderBtn" >
+  Cancel Order
+</button>
+<p id="cancelMsg"></p>
+
+</div>
+
+    </div>
+
+  </div>
+
+  <!-- BOTTOM SECTION -->
+  <div class="order-bottom">
+
+    <!-- LEFT: TRACKING -->
+ <div class="tracking-card">
+  <h3>Order Tracking</h3>
+
+  <ul class="tracking-steps">
+    <li id="step-placed">Order Placed</li>
+    <li id="step-packed">Packed</li>
+    <li id="step-shipped">Shipped</li>
+    <li id="step-delivered">Delivered</li>
+  </ul>
+</div>
+
+
+    <!-- RIGHT: VIDEO -->
+    <div class="packing-video">
+      <h4>Packing Video</h4>
+      <p id="video"></p>
+    </div>
+
+  </div>
+
+</main>
+
+<script>
+const orderId = new URLSearchParams(location.search).get("order_id");
+
+async function loadOrder() {
+  const res = await fetch(`/orders/${orderId}`, {
+    credentials: "include"
+  });
+
+  const o = await res.json();
+
+  document.getElementById("productImage").src = "/images/" + o.image;
+  document.getElementById("productName").textContent = o.name;
+  document.getElementById("productDesc").textContent = o.description;
+  document.getElementById("price").textContent = "₹" + o.total_amount;
+
+  document.getElementById("address").textContent =
+    `${o.recipient_name}, ${o.flat_line}, ${o.city} - ${o.pincode}`;
+
+  document.getElementById("phone").textContent = "📞 " + o.phone;
+  document.getElementById("status").textContent = o.status;
+  document.getElementById("date").textContent =
+    new Date(o.created_at).toLocaleString();
+
+  document.getElementById("video").textContent =
+    o.packing_video || "Video will be uploaded soon";
+}
+
+loadOrder();
+</script>
+<script type="module" src="./src/order-details.js"></script>
+
+</body>
+</html>

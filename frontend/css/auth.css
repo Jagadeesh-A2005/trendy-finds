@@ -1,160 +1,381 @@
 /* =========================
-   AUTH PAGE ONLY
+   AUTH PAGE ONLY - GLASS MORPHISM DESIGN
+   EMERALD GREEN THEME
 ========================= */
 
 .auth-page {
   min-height: 100vh;
-  background: orange;
+  background: 
+    linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.3)),
+    /* REPLACE THIS URL WITH YOUR IMAGE PATH */
+    url('../images/walle.jpeg') center/cover no-repeat fixed;
   display: flex;
   align-items: center;
   justify-content: center;
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  position: relative;
 }
 
-/* CONTAINER */
+/* ENHANCE BACKGROUND VISIBILITY */
+.auth-page::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: 
+    radial-gradient(circle at 20% 50%, rgba(16, 185, 129, 0.15) 0%, transparent 50%),
+    radial-gradient(circle at 80% 20%, rgba(5, 150, 105, 0.1) 0%, transparent 50%);
+  z-index: 0;
+}
+
+/* CONTAINER - MORE TRANSPARENT */
 .auth-page .container {
   position: relative;
-  width: 360px;
-  height: 520px;
+  width: 420px;
+  min-height: 600px;
+  background: rgba(255, 255, 255, 0.05); /* More transparent */
+  backdrop-filter: blur(20px); /* Increased blur for glass effect */
+  border-radius: 24px;
+  border: 1px solid rgba(16, 185, 129, 0.3); /* Emerald green border */
+  box-shadow: 
+    0 20px 40px rgba(0, 0, 0, 0.2),
+    0 0 0 1px rgba(16, 185, 129, 0.1),
+    inset 0 1px 0 rgba(255, 255, 255, 0.05),
+    0 0 30px rgba(16, 185, 129, 0.1); /* Emerald glow */
+  overflow: hidden;
+  padding: 30px;
+  z-index: 1;
 }
 
-/* EARS */
-.auth-page .ear {
-  position: absolute;
-  width: 80px;
-  height: 80px;
-  background: #6b3f1d;
-  border-radius: 50%;
-  top: 0;
-  z-index: 3;
-}
-.auth-page .ear--left { left: 40px; }
-.auth-page .ear--right { right: 40px; }
-
-/* FACE */
-.auth-page .face {
-  position: absolute;
-  width: 240px;
-  height: 240px;
-  background: #8b5a2b;
-  border-radius: 50%;
-  top: 40px;
-  left: 60px;
-  z-index: 4;
-  transform: rotate(var(--rotate-head, 0deg));
-  transition: transform 0.15s ease;
-}
-
-/* EYES */
-.auth-page .eyes {
-  display: flex;
-  justify-content: space-between;
-  padding: 70px 55px 0;
-}
-.auth-page .eye {
-  width: 22px;
-  height: 22px;
-  background: #111;
-  border-radius: 50%;
+/* TITLE */
+.auth-page h3 {
+  text-align: center;
+  color: rgba(255, 255, 255, 0.95);
+  font-family: 'Georgia', serif;
+  font-size: 28px;
+  margin-bottom: 30px;
+  text-shadow: 0 2px 10px rgba(16, 185, 129, 0.3);
   position: relative;
-  transition: transform 0.2s ease;
+  padding-bottom: 15px;
 }
-.auth-page .eye .glow {
+
+.auth-page h3::after {
+  content: '';
   position: absolute;
-  width: 6px;
-  height: 6px;
-  background: white;
-  border-radius: 50%;
-  top: 4px;
-  left: 4px;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 100px;
+  height: 3px;
+  background: linear-gradient(90deg, transparent, #10b981, transparent);
+  border-radius: 3px;
 }
 
-/* 👁 CLOSED EYES */
-.eyes.closed .eye {
-  transform: scaleY(0.1);
-}
-
-/* 👁 BLINK LEFT */
-.eye--left.blink {
-  animation: blink 0.35s ease;
-}
-
-@keyframes blink {
-  0%,100% { transform: scaleY(1); }
-  50% { transform: scaleY(0.1); }
-}
-
-/* NOSE */
-.auth-page .nose {
-  width: 28px;
-  height: 20px;
-  background: #000;
-  border-radius: 50%;
-  margin: 18px auto 0;
-}
-
-/* MOUTH */
-.auth-page .mouth {
-  width: 60px;
-  margin: 12px auto 0;
-}
-.auth-page .mouth-hole {
-  height: 30px;
-  background: #000;
-  border-radius: 0 0 30px 30px;
-}
-.auth-page .tongue {
-  width: 30px;
-  height: 18px;
-  background: #e57373;
-  border-radius: 0 0 15px 15px;
-  margin: auto;
-}
-.auth-page .breath {
-  animation: breathe 1.5s infinite ease-in-out;
-}
-
-@keyframes breathe {
-  0%,100% { transform: scaleY(1); }
-  50% { transform: scaleY(0.85); }
-}
-
-/* FORM */
+/* FORM SECTION */
 .auth-page .tengah {
-  position: absolute;
-  bottom: 60px;
+  position: relative;
+  margin-top: 20px;
   width: 100%;
   z-index: 10;
 }
 .auth-page .login {
-  background: white;
-  padding: 25px;
-  border-radius: 10px;
+  background: rgba(255, 255, 255, 0.07); /* More transparent */
+  backdrop-filter: blur(15px);
+  padding: 30px;
+  border-radius: 20px;
+  border: 1px solid rgba(16, 185, 129, 0.2);
+  box-shadow: 
+    0 15px 35px rgba(0, 0, 0, 0.15),
+    inset 0 1px 0 rgba(255, 255, 255, 0.08),
+    0 0 20px rgba(16, 185, 129, 0.1);
 }
+
+/* INPUT FIELDS - EMERALD FOCUS */
 .auth-page label {
   display: flex;
   align-items: center;
-  border-bottom: 1px solid #ccc;
-  margin-bottom: 15px;
+  background: rgba(255, 255, 255, 0.06);
+  border-radius: 12px;
+  padding: 0 15px;
+  margin-bottom: 20px;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  transition: all 0.3s ease;
+}
+.auth-page label:focus-within {
+  border-color: rgba(16, 185, 129, 0.6);
+  background: rgba(16, 185, 129, 0.08);
+  box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.15);
+  transform: translateY(-2px);
+}
+.auth-page label i {
+  color: rgba(16, 185, 129, 0.8); /* Emerald icons */
+  margin-right: 12px;
+  font-size: 18px;
 }
 .auth-page input {
   border: none;
   outline: none;
   flex: 1;
+  background: transparent;
+  padding: 16px 0;
+  color: rgba(255, 255, 255, 0.95);
+  font-size: 16px;
 }
-.auth-page .login-button {
-  width: 100%;
-  padding: 10px;
-  background: black;
-  color: white;
-  border: none;
-  border-radius: 6px;
+.auth-page input::placeholder {
+  color: rgba(255, 255, 255, 0.4);
 }
 
-/* FOOTER */
-.auth-page .footer {
-  position: absolute;
-  bottom: 10px;
+/* PASSWORD TOGGLE */
+.auth-page .password-button {
+  background: transparent;
+  border: none;
+  color: rgba(16, 185, 129, 0.8);
+  cursor: pointer;
+  padding: 5px;
+  font-size: 16px;
+  transition: all 0.3s;
+}
+.auth-page .password-button:hover {
+  color: #10b981;
+  transform: scale(1.1);
+}
+
+/* LOGIN BUTTON - EMERALD GRADIENT */
+.auth-page .login-button {
   width: 100%;
+  padding: 16px;
+  background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+  color: white;
+  border: none;
+  border-radius: 12px;
+  font-size: 16px;
+  font-weight: 600;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  transition: all 0.3s ease;
+  margin-top: 10px;
+  position: relative;
+  overflow: hidden;
+  box-shadow: 0 8px 20px rgba(16, 185, 129, 0.3);
+}
+.auth-page .login-button:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 12px 25px rgba(16, 185, 129, 0.4);
+  background: linear-gradient(135deg, #0da271 0%, #047857 100%);
+}
+.auth-page .login-button:active {
+  transform: translateY(0);
+}
+.auth-page .login-button::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+  transition: left 0.7s;
+}
+.auth-page .login-button:hover::before {
+  left: 100%;
+}
+
+/* LOADER ANIMATION */
+.auth-page .btn-loader {
+  width: 20px;
+  height: 20px;
+  border: 2px solid rgba(255, 255, 255, 0.3);
+  border-top-color: white;
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+  display: none;
+}
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+/* DIVIDER */
+.auth-page .divider {
+  display: flex;
+  align-items: center;
+  margin: 25px 0;
+  color: rgba(255, 255, 255, 0.5);
+  font-size: 14px;
+}
+.auth-page .divider::before,
+.auth-page .divider::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(16, 185, 129, 0.5), transparent);
+}
+
+/* SOCIAL BUTTON */
+.auth-page .social-btn {
+  width: 100%;
+  padding: 14px;
+  background: rgba(255, 255, 255, 0.07);
+  color: white;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 12px;
+  font-size: 15px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  transition: all 0.3s ease;
+}
+.auth-page .social-btn:hover {
+  background: rgba(16, 185, 129, 0.15);
+  border-color: rgba(16, 185, 129, 0.3);
+  transform: translateY(-2px);
+}
+.auth-page .social-btn i {
+  color: #10b981;
+}
+
+/* LINKS SECTION */
+.auth-page .login p {
   text-align: center;
+  color: rgba(255, 255, 255, 0.7);
+  margin: 20px 0 10px;
+  font-size: 14px;
+}
+.auth-page .footer-link {
+  color:#ffff;
+  text-decoration: none;
+  font-weight: 600;
+  transition: all 0.3s;
+  position: relative;
+  padding: 2px 5px;
+}
+.auth-page .footer-link:hover {
+  color: #34d399;
+  text-decoration: none;
+}
+.auth-page .footer-link::after {
+  content: '';
+  position: absolute;
+  bottom: -2px;
+  left: 0;
+  width: 0;
+  height: 2px;
+  background: #10b981;
+  transition: width 0.3s ease;
+}
+.auth-page .footer-link:hover::after {
+  width: 100%;
+}
+
+.auth-page .forgot-link {
+  text-align: center;
+  margin-top: 10px;
+}
+.auth-page .forgot-link a {
+  color: rgba(255, 255, 255, 0.6);
+  text-decoration: none;
+  font-size: 13px;
+  transition: all 0.3s;
+  padding: 5px 10px;
+  border-radius: 6px;
+}
+.auth-page .forgot-link a:hover {
+  color: #10b981;
+  background: rgba(16, 185, 129, 0.1);
+}
+
+/* MESSAGE */
+.auth-page .login-msg {
+  text-align: center;
+  margin-top: 20px;
+  min-height: 24px;
+  font-size: 14px;
+  padding: 12px;
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.05);
+  border-left: 3px solid #10b981;
+}
+
+/* FOOTER - REMOVED SINCE LINKS ARE IN FORM */
+.auth-page .footer {
+  display: none;
+}
+
+/* FLOATING EMERALD PARTICLES (OPTIONAL ENHANCEMENT) */
+.auth-page .container::before {
+  content: '';
+  position: absolute;
+  top: -50px;
+  right: -50px;
+  width: 150px;
+  height: 150px;
+  background: radial-gradient(circle, rgba(16, 185, 129, 0.1) 0%, transparent 70%);
+  border-radius: 50%;
+  z-index: -1;
+}
+
+.auth-page .container::after {
+  content: '';
+  position: absolute;
+  bottom: -30px;
+  left: -30px;
+  width: 100px;
+  height: 100px;
+  background: radial-gradient(circle, rgba(5, 150, 105, 0.08) 0%, transparent 70%);
+  border-radius: 50%;
+  z-index: -1;
+}
+
+/* RESPONSIVE */
+@media (max-width: 480px) {
+  .auth-page .container {
+    width: 90%;
+    min-height: 550px;
+    padding: 25px 20px;
+    margin: 20px;
+  }
+  .auth-page h3 {
+    font-size: 24px;
+    margin-bottom: 25px;
+  }
+  .auth-page .login {
+    padding: 25px 20px;
+  }
+}
+
+/* ANIMATIONS FOR BACKGROUND ENHANCEMENT */
+@keyframes float {
+  0%, 100% { transform: translateY(0) rotate(0deg); }
+  50% { transform: translateY(-20px) rotate(180deg); }
+}
+
+.auth-page .floating-orb {
+  position: absolute;
+  width: 300px;
+  height: 300px;
+  background: radial-gradient(circle, rgba(16, 185, 129, 0.03) 0%, transparent 70%);
+  border-radius: 50%;
+  animation: float 20s infinite ease-in-out;
+  z-index: 0;
+  pointer-events: none;
+}
+
+.auth-page .floating-orb:nth-child(1) {
+  top: 10%;
+  left: 10%;
+  animation-delay: 0s;
+}
+
+.auth-page .floating-orb:nth-child(2) {
+  top: 60%;
+  right: 10%;
+  animation-delay: -10s;
+  width: 200px;
+  height: 200px;
 }
